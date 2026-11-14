@@ -9,6 +9,12 @@ errors = []
 for d in sorted(skills.iterdir()):
     if not d.is_dir() or d.name.startswith(("_", ".")):
         continue
+    # A symlinked skill dir is an alias for a real skill dir (e.g. Orca's
+    # skill sync links `computer-use` -> `orca-computer-use`). The real dir
+    # is iterated separately and carries the authoritative name, so skip
+    # aliases here instead of reporting a false mismatch.
+    if d.is_symlink():
+        continue
     f = d / "SKILL.md"
     if not f.exists():
         continue

@@ -5,7 +5,7 @@ disable-model-invocation: true
 metadata:
   author: personal
   version: "1.0.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: https://github.com/mattpocock
   local_only: true
 ---

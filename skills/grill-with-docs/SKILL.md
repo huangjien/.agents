@@ -4,7 +4,7 @@ description: Grilling session that challenges your plan against the existing dom
 metadata:
   author: local
   version: "1.0.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: ""
   local_only: true
 ---

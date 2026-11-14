@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
   argument-hint: <file-or-pattern>
   source: https://github.com/vercel-labs/agent-skills/tree/main/skills/writing-guidelines
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
 ---
 
 # Writing Guidelines

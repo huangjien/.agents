@@ -4,7 +4,7 @@ description: Test-driven development with red-green-refactor loop. Use when user
 metadata:
   author: local
   version: "1.1.0"
-  last_reviewed: 2026-10-16
+  last_reviewed: "2026-10-16"
   source: ""
   local_only: true
 ---

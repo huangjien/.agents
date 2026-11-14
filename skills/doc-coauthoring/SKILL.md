@@ -4,7 +4,7 @@ description: Guide users through a structured workflow for co-authoring document
 metadata:
   author: anthropic
   version: "1.0.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring
 ---
 

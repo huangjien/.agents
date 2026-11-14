@@ -5,7 +5,7 @@ license: Proprietary. LICENSE.txt has complete terms
 metadata:
   author: anthropic
   source: https://github.com/anthropics/skills/tree/main/skills/xlsx
-  last_reviewed: 2026-10-10
+  last_reviewed: "2026-10-10"
 ---
 
 

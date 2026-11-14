@@ -4,7 +4,7 @@ description: Karpathy-style output format for code work. Use the `<thinking>` bl
 metadata:
   author: personal
   version: "2.1.0"
-  last_reviewed: 2026-10-10
+  last_reviewed: "2026-10-10"
   source: ""
   local_only: true
   note: "Core principles (think-before-code, simplicity, surgical diffs, verification-driven) now live in `~/AGENTS.md` Part 1. This skill keeps only the output-format + negative-constraint layer those rules don't carry."

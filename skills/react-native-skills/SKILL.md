@@ -9,7 +9,7 @@ license: MIT
 metadata:
   author: vercel
   version: "1.0.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: https://github.com/vercel-labs/agent-skills/tree/main/skills/react-native-skills
 ---
 

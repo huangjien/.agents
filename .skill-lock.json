@@ -89,9 +89,9 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/stablyai/orca.git",
       "skillPath": "skills/computer-use/SKILL.md",
-      "skillFolderHash": "54230c9427da703e9e82235ae0acb88001ef9129",
+      "skillFolderHash": "b59f27370a41225c22127e91da0c91cd2519f217",
       "installedAt": "2026-09-19T07:33:04.994Z",
-      "updatedAt": "2026-10-04T17:18:04.566Z"
+      "updatedAt": "2026-10-25T14:23:50.339Z"
     },
     "deploy-to-vercel": {
       "source": "vercel-labs/agent-skills",
