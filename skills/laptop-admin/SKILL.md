@@ -4,7 +4,7 @@ description: Manage this macOS laptop and the agents hub safely — software/ser
 metadata:
   author: local
   version: "1.0.0"
-  last_reviewed: 2026-10-16
+  last_reviewed: "2026-10-16"
   source: ""
   local_only: true
 ---

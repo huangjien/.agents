@@ -6,7 +6,7 @@ metadata:
   author: vercel
   version: 1.0.0
   source: https://github.com/vercel-labs/agent-skills/tree/main/skills/react-view-transitions
-  last_reviewed: 2026-11-04
+  last_reviewed: "2026-11-14"
 ---
 
 

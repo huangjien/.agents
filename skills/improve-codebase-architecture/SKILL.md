@@ -4,7 +4,7 @@ description: Find deepening opportunities in a codebase, informed by the domain 
 metadata:
   author: local
   version: "1.0.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: ""
   local_only: true
 ---

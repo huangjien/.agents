@@ -4,7 +4,7 @@ description: Triage issues through a state machine driven by triage roles. Use w
 metadata:
   author: local
   version: "1.0.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: ""
   local_only: true
 ---

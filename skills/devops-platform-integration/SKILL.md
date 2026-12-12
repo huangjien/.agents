@@ -4,7 +4,7 @@ description: Run standalone Python scripts that detect DevOps platform credentia
 metadata:
   author: local
   version: "1.0.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: internal://.agents/skills/devops-platform-integration
   local_only: true
 ---

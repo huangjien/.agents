@@ -225,6 +225,24 @@ def replace_metadata_block(text: str, new_meta: dict[str, str]) -> str:
     return "---\n" + new_raw + "---\n" + body
 
 
+def force_name_field(raw_frontmatter: str, name: str) -> str:
+    """Set the frontmatter `name:` line to `name`.
+
+    Upstream skills sometimes ship a `name:` that differs from the directory
+    we store them under (`vercel-react-view-transitions` vs
+    `react-view-transitions`). Loaders that validate name == dir-name drop
+    the skill silently. Rewrite the line in place, or insert it when the
+    upstream frontmatter has no `name:` at all.
+    """
+    lines = raw_frontmatter.splitlines(keepends=True)
+    for i, ln in enumerate(lines):
+        if ln.startswith("name:"):
+            lines[i] = f"name: {name}\n"
+            return "".join(lines)
+    # No name: field — insert it as the first frontmatter entry.
+    return f"name: {name}\n" + raw_frontmatter
+
+
 def apply_update(result: CheckResult, today: str) -> None:
     """Overwrite local SKILL.md with the upstream text, preserving our metadata block.
 
@@ -258,7 +276,17 @@ def apply_update(result: CheckResult, today: str) -> None:
     # Fields we manage — override whatever the upstream has.
     upstream_meta["author"] = skill.author
     upstream_meta["source"] = skill.source_url
-    upstream_meta["last_reviewed"] = today
+    # Quote the date: an unquoted YAML date parses to datetime.date, which
+    # breaks JSON serialization of the frontmatter (skill_view then fails
+    # with "Object of type date is not JSON serializable").
+    upstream_meta["last_reviewed"] = f'"{today}"'
+
+    # Force the frontmatter `name:` to match the directory name.
+    # Upstream may ship a different name (e.g. `vercel-react-view-transitions`
+    # for a dir we call `react-view-transitions`). Loaders that require
+    # name == dir-name (VS Code Agent Skills) silently drop such a skill —
+    # see wiki/patterns/PAT-20261010-skill-renamer-broke-frontmatter.md.
+    upstream_raw = force_name_field(upstream_raw, skill.name)
 
     # Rebuild upstream_raw without the old metadata block, then append ours.
     if meta_start is not None:

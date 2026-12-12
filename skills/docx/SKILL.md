@@ -5,7 +5,7 @@ license: Complete terms in LICENSE.txt
 metadata:
   author: anthropic
   source: https://github.com/anthropics/skills/tree/main/skills/docx
-  last_reviewed: 2026-11-29
+  last_reviewed: "2026-11-29"
 ---
 
 

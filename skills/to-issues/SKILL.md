@@ -4,7 +4,7 @@ description: Break a plan, spec, or PRD into independently-grabbable issues on t
 metadata:
   author: local
   version: "1.0.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: ""
   local_only: true
 ---

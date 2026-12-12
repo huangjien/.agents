@@ -5,7 +5,7 @@ metadata:
   author: vercel
   version: 4.0.0
   source: https://github.com/vercel-labs/agent-skills/tree/main/skills/deploy-to-vercel
-  last_reviewed: 2026-11-04
+  last_reviewed: "2026-11-14"
 ---
 
 

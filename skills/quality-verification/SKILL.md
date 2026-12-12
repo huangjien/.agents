@@ -4,7 +4,7 @@ description: Run a generic lint → test → build pipeline with configurable au
 metadata:
   author: local
   version: "1.1.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: internal://.agents/skills/quality-verification
   local_only: true
 ---

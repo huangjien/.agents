@@ -5,7 +5,7 @@ license: Complete terms in LICENSE.txt
 metadata:
   author: anthropic
   source: https://github.com/anthropics/skills/tree/main/skills/mcp-builder
-  last_reviewed: 2026-11-04
+  last_reviewed: "2026-11-14"
 ---
 
 

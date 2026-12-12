@@ -4,6 +4,7 @@
 # Local backups & archives (dated snapshots, not source)
 .archive/
 .deleted-skills-*/
+.orca-skill-backups/
 
 # Agent tool runtime state
 .omo/
@@ -12,6 +13,7 @@
 .vscode/
 .idea/
 *.swp
+.serena/
 
 # Node (workflow scripts)
 node_modules/

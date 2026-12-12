@@ -8,7 +8,7 @@ description: >
 metadata:
   author: personal
   version: "1.0.0"
-  last_reviewed: 2026-09-26
+  last_reviewed: "2026-09-26"
   source: ""
   local_only: true
 ---

@@ -8,7 +8,7 @@ license: Complete terms in LICENSE.txt
 metadata:
   author: anthropic
   source: https://github.com/anthropics/skills/tree/main/skills/claude-api
-  last_reviewed: 2026-12-05
+  last_reviewed: "2026-12-05"
 ---
 
 
