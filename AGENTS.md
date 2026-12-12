@@ -244,7 +244,7 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 
 ## Output Style
 
-When producing a report, save it as an HTML file under `/tmp/` and open the saved file in the default system browser.
+When producing a report, save it as an HTML file under `/tmp/`. Open the saved file in the default system browser.
 
 > Communication patterns that shape how the agent talks to the user.
 > Apply these alongside the numbered engineering rules above.
@@ -636,14 +636,14 @@ Notable skills:
   to your shell PATH (or symlink to `/usr/local/bin/`) to invoke directly.
 - **`trellis-*`** — the 12-skill Trellis workflow family, installed globally from
   `mindfold-ai/trellis` (CLI: `npm i -g @mindfoldhq/trellis`, binary `trellis` /
-  `tl`). **Only use them inside a project that has run `trellis init`** — they read
-  `.trellis/` (specs, tasks, workflow, workspace memory) and outside a Trellis
+  `tl`). **Only use them inside a project that has run `trellis init`.** They read
+  `.trellis/` (specs, tasks, workflow, workspace memory). Outside a Trellis
   project they are inert, so do not route to them there. The set: `trellis-start`
   (session context + task routing), `trellis-brainstorm`, `trellis-before-dev`
-  (spec injection before code), `trellis-check`, `trellis-update-spec`,
+  (spec injection before code), `trellis-check`, `trellis-update-spec`.
   `trellis-break-loop`, `trellis-continue`, `trellis-finish-work`,
   `trellis-session-insight` (`trellis mem` — cross-session memory),
-  `trellis-spec-bootstrap`, `trellis-channel` (multi-agent runtime, `trellis
+  `trellis-spec-bootstrap`. `trellis-channel` (multi-agent runtime, `trellis
   channel`), `trellis-meta` (the entry point: Trellis architecture and
   customization). Read `trellis-meta` first when the user mentions Trellis.
   `trellis channel` and `trellis mem` need the global CLI; the rest read files.

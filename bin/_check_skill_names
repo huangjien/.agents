@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Check every skill dir has frontmatter name: matching the dir name.
-Static version of the skill-loader-check workflow. Exit 1 on mismatch."""
+Static version of the skill-loader-check workflow. Exit 1 on mismatch.
+
+Symlinked entries are aliases, not skill dirs: the real dir carries the
+name check. A symlink named differently from its target's frontmatter is
+an alias (PAT-20261010), not a rename-drift bug.
+"""
 import re, sys
 from pathlib import Path
 
@@ -8,6 +13,8 @@ skills = Path.home() / ".agents" / "skills"
 errors = []
 for d in sorted(skills.iterdir()):
     if not d.is_dir() or d.name.startswith(("_", ".")):
+        continue
+    if d.is_symlink():
         continue
     f = d / "SKILL.md"
     if not f.exists():
