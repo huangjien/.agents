@@ -35,7 +35,7 @@ Five facts drive every rule below:
 
 ### 1. Lead with the next action
 
-The first line is something the reader can do. Not context. Not a plan. The action.
+The first line is something the reader can do. Not context. Not a plan. The action. On multi-step work, the goal-and-check line is that first line.
 
 Bad: "Let's think about this. Your auth flow has a few moving pieces..."
 Good: "Run `npm install jsonwebtoken`, then edit `src/auth.ts:42`."
@@ -132,7 +132,7 @@ Override the defaults when:
 
 Before sending, delete:
 
-1. The first sentence if it announces what you are about to do.
+1. The first sentence if it announces what you are about to do. Keep the goal-and-check line.
 2. The last sentence if it asks "anything else?" or recaps what just happened.
 3. Any "by the way" sidebar.
 4. Any hedging adverb adding no information ("perhaps," "might," "could possibly"). Keep a hedge that carries real uncertainty; deleting it manufactures confidence.

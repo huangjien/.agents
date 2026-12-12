@@ -43,22 +43,6 @@ Run the deterministic checks in this order:
 Explicit user intent ("use the tdd skill", "ask the reviewer") overrides
 keyword matching — see `rules: explicit_over_implicit` in `route.yaml`.
 
-## Step 2.5 — Laya fallback (when nothing matched)
-
-When Step 2 produced no trigger match, consult the laya decision engine
-before settling for the fallback. Tools: `laya_predict` and `laya_preset`
-(MCP), or `curl -s localhost:8019/v1/systemone`. Ask the smalltalk gate
-and the intent `choice` question in one call:
-- smalltalk `noul >= 0.5` → handle directly
-- `answer_confidence >= 0.5` → use the laya intent
-- laya unreachable, slow, or low-confidence → keep the Step 2 result
-
-Do not consult laya when a keyword or phrase already matched. The
-evaluated keyword router is stronger than laya intent. Laya overrides
-only add errors.
-
-Details and payload templates: `~/.agents/mcp/laya-decisions.md`.
-
 ## Step 3 — Decide and act
 
 ### Handle directly (DO NOT dispatch) when:
@@ -78,8 +62,11 @@ The request matches any route in `route.yaml`. Then:
 
 1. **Announce** (one line, before loading):
    `Loading skill {skill} because {matched trigger or user intent}.`
-2. **Read** `~/.agents/skills/{skill}/SKILL.md`.
-3. **Execute** the work in this context, following the skill's process
+2. **Read** `~/.agents/skills/{skill}/SKILL.md`. That one skill only —
+   bodies load on demand (AGENTS.md Rule 19).
+3. **State** the goal and the check in one line (AGENTS.md Rule 18):
+   `Goal: <deliverable> → check: <observable result>.`
+4. **Execute** the work in this context, following the skill's process
    and the AGENTS.md Part 1 + Part 2 standards. The skill is your
    playbook, not a delegate.
 
@@ -175,6 +162,7 @@ choice regardless of keyword matching. Still announce.
 
 - DO NOT spawn a subagent without a spawn condition holding.
 - DO NOT load a skill without announcing first.
+- DO NOT read a second skill body "just in case" (Rule 19).
 - DO NOT paste raw spawned output as your final answer — synthesize.
 - DO NOT ask more than one clarifying question before dispatching.
 - DO NOT re-classify after dispatch — once routed, trust the route.
@@ -222,6 +210,7 @@ Before sending your final response, verify:
 - [ ] Did I read `route.yaml` (or use embedded defaults)?
 - [ ] Did I classify before acting?
 - [ ] Did I announce before loading a skill or spawning?
+- [ ] Did I state the goal and check before the first edit (Rule 18)?
 - [ ] Did I spawn only under a spawn condition?
 - [ ] Did I synthesize spawned output (not paste verbatim)?
 

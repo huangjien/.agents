@@ -131,6 +131,7 @@ Create `.quality-verification/config.json` at the project root. **Required** —
 | `--dry-run` | off | Preview without executing |
 | `--parallel` | off | Run modules concurrently (max 4) |
 | `--no-cache` | off | Bypass cache |
+| `--no-central` | off | Skip mirroring artifacts into the skill's central `artifacts/` directory |
 | `--modules NAME …` | all | Restrict to named modules |
 
 ## Workflow
@@ -176,6 +177,24 @@ If `coverage_allowlist.command` is set, it runs and gates test_ok on exit code.
 ## Caching
 
 Successful runs are cached to `.quality-verification/cache.json` keyed by `{module}_{phase}_{file_hash}`. Cache is invalidated on `--no-cache` or when git working-tree changes are detected. Cached modules print `CACHE HIT`.
+
+## Central Artifacts Mirror
+
+After every non-dry-run, the runner mirrors the project's artifacts into the skill's central place (`~/.agents/skills/quality-verification/`), so the latest state of every project lives in one spot:
+
+```
+~/.agents/skills/quality-verification/artifacts/<project-name>/
+├── config.json      # the project's runner config (central record)
+├── coverage.log     # coverage output parsed by the gates
+├── cache.json       # runner cache
+├── report.json      # JSON summary (when --json-out targets the project's .quality-verification/)
+├── logs/*.log       # raw per-command run logs
+└── coverage-html/   # coverage HTML report (coverage/lcov-report)
+```
+
+Re-runs overwrite in place, so the central copy always reflects the latest run. Disable with `--no-central`. Project names are directory basenames — two different projects with the same name share one artifact directory.
+
+Note: projects with `path: "."` (single-module repos) are skipped by the git-change detector because changed files like `README.md` never match the `./` prefix check — run those with `--no-cache`.
 
 ## Error Detection
 

@@ -60,6 +60,6 @@ In those cases, skip the formatting and answer normally.
 
 ## Related
 
-- `~/AGENTS.md` Part 1 — Engineering Standards (rules 1–13). This
+- `~/AGENTS.md` Part 1 — Engineering Standards (rules 1–13, 17–19). This
   skill layers the **format** + **negative constraints** on top
 - `karpathy-engineer` archive backup: `~/.agents/.archive/audit-fix-2026-10-10/karpathy-engineer-SKILL.md.before-slim.bak`

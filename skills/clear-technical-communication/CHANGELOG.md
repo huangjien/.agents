@@ -26,7 +26,7 @@ Versions for `clear-technical-communication`. Heuristic version, not SemVer stri
   `~/.agents/skills/` (where the lock file lives, where
   `update-skills` operates, where the wiki notes get linked).
   `~/.copilot/skills/` is for personal-scope additions and tools
-  managed by other CLIs (e.g. the gsd-* suite).
+  managed by other CLIs.
 - **Lock file updated:** added `clear-technical-communication` to
   `~/.agents/.skill-lock.json` with `source: local`, `sourceType:
   filesystem`, `skillPath: skills/clear-technical-communication/SKILL.md`.

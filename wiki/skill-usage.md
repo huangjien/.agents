@@ -31,3 +31,83 @@ rows and overlapping scope become cull or merge candidates.
 - 2026-10-28 | karpathy-engineer | OpenCode (GLM-5.3) — v8.5 P2 runtime seam: entry gate deleted, AgentRuntime folded into RuntimeKernel (one facade, _child_config single reconstruction), store-before-engine bug fixed w/ regression test, subagent dup gone, ADR-0017 + CONTEXT.md updated; make check green
 - 2026-10-28 | karpathy-engineer | OpenCode (GLM-5.3) — v8.5 complete (44/44 tasks): Python Executor→3 modules + one runtime facade (ADR-0017, checkpoint bug fixed) + honest quality + 175-patch farm removed; Dart local-run lifecycle closed + one catalog/asset-path/message-tier vocabulary + dead surfaces purged; version 8.5.0; make check green (6987 py) + flutter analyze clean / 2205 dart
 - 2026-10-28 | diagnose | OpenCode (MiniMax-M3.1-Flash) — "Pi couldn't start" in Orca: global pi package (pi-novel-scribe) threw at extension registration when cwd lacked config/route.yaml → pi exit 1; fixed by lazy call-time route load + 3 regression tests (red→green)
+- 2026-10-30 | video | pi | palette-pin wording 小比例 tripped StatGrid 比例 trigger; run pickVisualComponent over article visual lines before make
+- 2026-10-31 | video | pi | minimax image-01 drifts green on ocean scenes regardless of prompt; openai (gpt-image) holds the editorial ink/cream palette and is ~13x faster — flip provider for sea-heavy films
+- 2026-10-31 | video | pi | YouTube testing-mode OAuth refresh tokens expire in 7 days (invalid_grant mid-session) — re-run video youtube --auth, update ai.env, override env for the retry
+- 2026-11-01 | video | pi | YouTube captions.* API methods are blocked for testing-mode OAuth apps (403 insufficient scopes even with full youtube scope) — subtitle tracks must be uploaded via Studio UI; pre-build re-timed cross-language SRTs from project captions/ instead
+- 2026-11-01 | video | pi | Bilibili upload works via pip biliup/stream_gears (QR login + member preupload web submit); productized as scripts/bilibili-upload.py reading bilibili/package.yaml — replaces the manual CHECKLIST.md step; tid map + --login/--dry-run; cookies at ~/.config/secrets/biliup-cookies.json (~30d TTL)
+- 2026-11-01 | video | pi | The drafter writes literal classifier triggers into every `visual:` line ("stat keyword", "takeaway keyword") → all scenes route to self-rendered components and the requested image_style never appears; verify with pickVisualComponent over the article's scenes before spending on images (Callout rules have no trailing word boundary — "tableau" hits `table`, "climbs" hits `cli`)
+- 2026-11-01 | video | pi | `--style` only stamps the in-memory article, so any storyboard re-derive silently reverts the theme to paper-light; write `theme:` into article.md frontmatter to make it durable
+- 2026-11-01 | video | pi | The v0.12 Pillow text-overlay pass bakes a key-info banner (headline + narration first sentence) over every image scene; with no `visual.props.text_overlay` the headline IS the burned caption label, so the frame prints that line twice — current house style across all shipped projects
+- 2026-11-01 | video | pi | `video review` was unusable for draft projects on three counts: hardcoded `script.zh-CN.md`, a Zod schema that contradicted the newer review prompt (bare enums vs {status,evidence,recommendation}), and a silent 4000-char artifact truncation that made the judge file the truncation itself as a critical defect; fixed (language from the project, schema aligned to the prompt, artifacts passed whole with a marked cap, fallback-provider repair turn)
+- 2026-11-01 | video | pi | Bilibili returns code 137022 "投稿过于频繁" for account-level submission throttling — the check happens BEFORE the file transfer, so retries are cheap, but a shared account (multiple concurrent sessions) means one submission window and a per-video queue; back off 45-60min and retry every 12-15min rather than hammering
+- 2026-11-04 | laptop-admin + software-maintenance | Codex — updated agent runtimes, OpenCode plugin, shared skills and checked VS Code extensions; npm audit surfaced 4 high dependency advisories in @opencode-ai/plugin 1.19.5
+| 2026-11-06 | laptop-admin | pi |
+| 2026-11-06 | software-maintenance | pi |
+- 2026-11-06 | brainstorming + clear-technical-communication | Codex — consolidated the App-entrypoint and Feature discussions into a general-audience Chinese article; reframed App Intents as one example of capability-oriented design
+- 2026-11-06 | brainstorming + clear-technical-communication | Codex — restored original app-disappearance article and split the capability-oriented design discussion into a separate article at user direction
+
+- 2026-11-13 | laptop-admin | pi — inspected disk, caches, and Docker storage; cleanup awaiting confirmation
+- 2026-11-13 | software-maintenance | pi — ran brew update and brew upgrade; verified no outdated packages, including greedy casks
+
+- 2026-11-13 | laptop-admin | pi — confirmed cleanup removed selected uv/npm/OpenCode/updater caches; measured 4.48 GiB free-space gain; Docker empty
+- 2026-11-13 | software-maintenance | pi — brew cleanup completed successfully after user confirmation
+- 2026-11-15 | video | pi — drafted + rendered "AI浪潮与结构性失业" (94.5/100 grade A); fixed BGM loop (bgm_tracks) and bed level (bgm_attenuation_db) after measuring a 283s music cutoff and an inaudible quiet_master bed
+- 2026-11-15 | video | pi — uploaded zh + en "AI浪潮与结构性失业" to YouTube (private); MiniMax TTS quota exhausted → en used Edge fallback per repo convention
+- 2026-11-15 | video | pi — uploaded zh (BV1u5Wf63Egs) + en standalone (BV1uGWf6kEYq) "AI浪潮与结构性失业" to bilibili via scripts/bilibili-upload.py
+- 2026-11-18 | brainstorming | omp — produced verified-fresh 5-topic military/AI backlog; keyword-scanned projects/*/article.md to exclude overlap; design doc committed (1c6ee06)
+- 2026-11-19 | karpathy-engineer, tdd | omp — implemented video backlog feature (BL-01..08, commit 4f148ae): store/overlap/commands/pick-flow + 4 fanned-out modules; 93 new tests, full cli suite green (NO_COLOR env artifact excluded); vertical slices + house test conventions from bilibili-command
+- 2026-11-19 | karpathy-engineer, tdd | omp — built video backlog auto (commit ffad799): quota/idle/lock trigger + 4-stage zh/en pipeline + hourly launchd; 21 new tests; real-repo dry-run verified trigger picks judge #1
+
+- 2026-11-20 | laptop-admin | pi — inspected disk/cache and Docker usage; completed requested Homebrew upgrades and cleanup; requested confirmation for additional cache deletion
+- 2026-11-20 | software-maintenance | pi — upgraded Notion 7.44.0→7.44.1 and Orca 1.4.265→1.4.266; verified brew outdated and cleanup dry-run empty
+- 2026-11-21 | laptop-admin | Codex (Orca) — removed retired integrations and shared-hub references after backing up affected files.
+- 2026-11-21 | video | Codex (Orca) — redesigned backlog judge caching as one fingerprint-validated rolling snapshot; updated the project lifecycle docs.
+- 2026-11-25 | code-review, video | Codex (Orca) — reviewed pipeline concurrency, render caching, YAML repair, and run telemetry.
+- 2026-11-25 | brainstorming, diagnose, karpathy-engineer, video | Codex (Orca) — fixed pipeline review findings and verified the full suite.
+- 2026-11-26 | video, laptop-admin | Codex (Orca) — verified Synesthesia asset removal and checked local audio configs, mix records, and app locations.
+- 2026-11-26 | video | Codex (Orca) — remixed and republished six YouTube editions with the original instrumental, verified public replacements, and made superseded uploads private.
+- 2026-11-26 | video | omp (Orca) — drafted 全麻醒来的还是你-那么传送之后呢 from docs/draft through the video-ask gate (480 s, flat-vector, Gymnopedie No. 3); stopped at the human storyboard gate.
+- 2026-11-26 | video | omp (Orca) — produced the four default editions of 全麻醒来的还是你-那么传送之后呢 (zh/en landscape, zh/en Shorts uploaded private); switched archive-picture retrieval off after 10 of 42 frames came back as photos.
+- 2026-11-26 | video | omp (Orca) — published 全麻醒来的还是你-那么传送之后呢 (YouTube zh+en, bilibili zh+en; Douyin packaged only, no token); verified visibility from outside after uploads flipped public without agent action.
+- 2026-11-26 | video | omp (Orca) — ran `video backlog judge` (87 open entries, GLM, evidence 2026-11-26 analytics); compared with the 08:07 MiniMax snapshot.
+- 2026-11-26 | video | Codex (Orca) — fetched current channel analytics and compared military reach and interactions by platform and format.
+- 2026-11-26 | video | Codex (Orca) — traced the image prompt cache and counted workspace entries.
+- 2026-11-26 | video, laptop-admin | Codex (Orca) — traced stale Laya Codex hooks and MCP entries after repository removal.
+- 2026-11-26 | video | omp (Orca) — added the anti-AI-flavor rules to the drafter prompt, both channel profiles and the translation prompt; re-recorded the three drifted golden snapshots.
+- 2026-11-27 | video, brainstorming, karpathy-engineer | Codex (Orca) — implemented and verified OpenAI-first fresh draft routing with existing review and revision behavior.
+- 2026-11-27 | video, imagegen | Codex (Orca) — created three character turnarounds for The Last Leaf and tested a two-character story image with both references.
+- 2026-11-27 | video, system-design, brainstorming, karpathy-engineer, docs-first | Codex (Orca) — decoupled reusable actor assets from story roles and verified pinned image reuse through two live OpenAI renders.
+
+- 2026-11-27 | laptop-admin, software-maintenance | pi — updated Homebrew and Orca, ran brew cleanup, inspected laptop caches and empty OrbStack Docker storage; awaiting targeted cache-deletion approval.
+- 2026-11-27 | laptop-admin, software-maintenance | pi — after explicit approval, emptied seven fixed cache directories; verified no errors and 3.21 GiB reclaimed; preserved models, browser data, projects, and Docker storage.
+- 2026-11-27 | video | omp (Orca) — removed translationese from the EN edition: no-translationese rules in the translate prompt plus a native-prose rewrite pass over the narration and the prose; verified live on the shipped film's 42 English narrations.
+| 2026-11-28 | system-design | omp | 思考量爆炸的根因设计：实测 A/B + 方案对比 + 竖切验证 |
+| 2026-11-29 | quality-verification | pi |
+| 2026-11-29 | brainstorming | Codex |
+| 2026-11-29 | system-design | Codex |
+| 2026-11-29 | clear-technical-communication | Codex |
+| 2026-11-29 | discernment-nudge | Codex |
+| 2026-11-29 | video | Codex |
+| 2026-11-29 | docs-first | Codex |
+| 2026-11-29 | doc-templates | Codex |
+| 2026-11-30 | video | Codex |
+| 2026-11-30 | brainstorming | Codex |
+| 2026-11-30 | shot-composition | Codex |
+| 2026-11-30 | video | Codex |
+| 2026-12-04 | video | omp |
+| 2026-12-04 | laptop-admin | pi |
+| 2026-12-04 | software-maintenance | pi |
+| 2026-12-05 | software-maintenance | omp |
+2026-12-05 | video | omp | draft→make→translate→vertical→shorts→publish for 无摩擦快乐和真正的休息
+2026-12-05 | video | omp | retention profile + 四种疲劳 shorts ×4 (voicebox fallback on quota exhaustion)
+2026-12-05 | video | omp
+2026-12-06 | video | omp | 《我们选择的道路》重制：角色形象+中英文音色同档同定（character.yaml voice 段）；voice-cast 阶段改为档案音色优先（minimax/edge 路由）
+2026-12-06 | code-review | omp | 今日 11 提交双轴复盘（Standards+Spec 并行 reviewer）；判定 REQUEST_CHANGES，High=FileTree 覆盖 newest-first 排序
+2026-12-06 | video | omp | 《五月是个结婚月》Cloudflare MiniMax speech-2.8-hd 重配音：Workers AI 端点 63 段 49s，mlx-whisper 词级对齐替代 Edge 时间戳，static_edit.py+verify.py 全链重跑
+2026-12-07 | video | omp | 《五月是个结婚月》英文版（Gutenberg 原文逐镜删节+Edge en 档案音色）+ zh/en 竖版 Short（9:16 裁切精剪）+ 四平台发布（YouTube 私有×4、B 站投稿、知乎手动包）
+| 2026-12-07 | video | omp | 小说改编两道审批门（kind: novel）：script-review 原文对照 + characters 人物定妆，backlog record 盖回执、status 显示闸门、make 缺回执拒绝（exit 2）、auto 起草后即停 |
+| 2026-12-08 | video | omp | 8 项目收尾（record receipts + closed + backlog sync + 删目录）；夜间 auto make-zh 连败根因：MiniMax envelope 1002（RPM）走 HTTP 200、withRetry 不可见——image-01/H3 客户端补 rate-limit 退避重试 |
+| 2026-12-11 | laptop-admin | pi | macOS cache inventory and OrbStack status |
+| 2026-12-11 | software-maintenance | pi | Homebrew update, upgrade, and cleanup |
+| 2026-12-12 | laptop-admin | pi | Hub AGENTS.md Part 1 gained Rule 18 (state goal and check before multi-step work) and Rule 19 (skills load on demand); propagated to opencode/copilot Major role files, i-have-adhd copies, and skill-lock hashes |

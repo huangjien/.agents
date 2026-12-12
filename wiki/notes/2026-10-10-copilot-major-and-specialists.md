@@ -50,8 +50,7 @@ when the user's intent is already clear.
 
 ## Why thin stubs (46-58 lines each) instead of full role inlining
 
-The existing gsd-* agent files inline full role content (~200 lines each).
-For these agents we kept stubs that:
+The role stubs kept for these agents:
 - Reference the canonical role path for the *actual* persona definition
 - List the routing triggers inline so the agent file is self-describing
   in the Copilot dropdown
@@ -89,7 +88,6 @@ the prior day's archive for the whole `~/.agents/` state.
 ## Related
 
 - `~/.copilot/agents/major.agent.md` — entry-point orchestrator
-- `~/.copilot/agents/gsd-*.agent.md` (33 files already there) —
   prior pattern this session's 10 files match
 - `~/.agents/AGENTS.md` Part 3 — the routing table Major consults
 - `~/.agents/opencode/subagent/` and `~/.agents/agents/` — the

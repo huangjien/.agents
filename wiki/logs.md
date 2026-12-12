@@ -15,9 +15,8 @@ Append-only, one entry per maintenance action (newest last).
   symlinks to ~/.agents/skills/ (see skill-impact.md entry #2).
 - 2026-10-10 — consolidated Copilot instructions layer: deleted
   major-routing.instructions.md, slimmed copilot-instructions.md
-  (220 → 41 lines), absorbed GSD integration block into
-  gsd-protocol.instructions.md, converted the per-project template
-  into a setup-helper stub. Backups at
+  (220 → 41 lines), converted the per-project template into a
+  setup-helper stub. Backups at
   `~/.agents/.archive/instructions-pre-consolidation-2026-10-10/`
   (note authored). No skills promoted or rejected this session.
 - 2026-10-10 — retired Claude entirely (deleted ~/.claude/), absorbed
@@ -32,10 +31,10 @@ Append-only, one entry per maintenance action (newest last).
   instances.
 - 2026-10-10 — codebase-audit (5 axes, 7 agents, $0.54, 465s) found 15
   real issues, 0 false positives. Fixed 9 high/med issues across
-  AGENTS.md, verify-global-agents, gsd-protocol.instructions.md,
+  AGENTS.md, verify-global-agents,
   deploy-to-vercel/SKILL.md, react-native-skills, react-view-transitions,
   run_eval.py, plus the dangling ~/.config/opencode/skills symlink.
-  Deferred 2: P6 (GSD plugin out-of-scope, flagged in note) and P10
+  Deferred: P10
   (install.sh migration comment deliberately kept as historical
   meta-note). Backup at `~/.agents/.archive/audit-fix-2026-10-10/`
   (note authored).
@@ -52,12 +51,7 @@ Append-only, one entry per maintenance action (newest last).
   Layout table updated to document `notes/` and `audits/` subdirs
   (created earlier today, never documented); (b) all 55 entries in
   .skill-lock.json now use the deterministic folder-hash algorithm
-  uniformly — 23 entries updated (rest already matched); (c) P6 GSD
-  plugin decision documented in
-  wiki/notes/2026-10-10-audit-fixes-p6-decision.md: KEEP the plugin
-  with known-staleness; closing requires either filing upstream or
-  retiring GSD entirely (latter hidden-deps on the existing GSD
-  integration in copilot-instructions.md + wiki references).
+  uniformly — 23 entries updated (rest already matched).
 - 2026-10-10 — action on the day's deferred items: (a)
   PAT-20261010-absorbslim-ordering created as candidate (2 verified
   instances logged; promotion bar set at 3 full-cycle applications);
@@ -87,15 +81,6 @@ Append-only, one entry per maintenance action (newest last).
   pass `node --check`; follow the API from
   workflow-authoring/examples/ (top-level script with global
   `args`/`agent`/`parallel`/`phase`).
-- 2026-10-10 — appended **Part 6 — Project Workflow (GSD)** to
-  `~/.agents/AGENTS.md` with 5 universally-phrased rules covering
-  milestone directory layout, marker-file convention,
-  sync_version.sh integration, and the deprecation of flat
-  milestone layouts. New Part is operational rather than
-  engineering-standard; kept separate from Part 1 to preserve its
-  "applies universally" framing. End-to-end test of
-  `skill-loader-check.js` workflow returned `verdict: "CLEAN"`
-  (✓ workflow runtime, ✓ args propagation, ✓ schema-enforced return).
 - 2026-10-10 — slimmed `skills/karpathy-engineer/SKILL.md` (78 → 65
   lines). Removed the 4 core principles that duplicated AGENTS.md
   Part 1; kept the unique parts (output format, `<thinking>` block,

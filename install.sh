@@ -122,7 +122,7 @@ for src in "${AGENTS_DIR}"/copilot/agents/*.agent.md; do
   link "$src" "${HOME}/.copilot/agents/${name}"
 done
 # Prune broken Copilot symlinks that pointed at retired hub role files
-# (leave non-hub files like gsd-*.agent.md untouched)
+# (leave non-hub agent definitions untouched)
 for dst in "${HOME}/.copilot/agents/"*.agent.md; do
   [[ -L "$dst" && ! -e "$dst" ]] && { rm "$dst"; warn "pruned broken symlink: ${dst}"; }
 done

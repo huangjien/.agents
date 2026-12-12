@@ -41,7 +41,7 @@
 |---|---|---|---|---|
 | Python | `snake_case` | `PascalCase` | `UPPER_SNAKE` | `snake_case.py` |
 | JS/TS | `camelCase` | `PascalCase` | `UPPER_SNAKE` | `camelCase.ts` (workflows: `verb-noun.js`) |
-| Bash | `snake_case` | — | `UPPER_SNAKE` | `kebab-case` (`laya-classify`) |
+| Bash | `snake_case` | — | `UPPER_SNAKE` | `kebab-case` (`verify-global-agents`) |
 | Markdown | — | — | — | `UPPER-snake` dir names stay as-is (`SKILL.md`, `AGENTS.md`) |
 
 - `_leading_underscore` = private/module-internal, everywhere.
@@ -90,7 +90,7 @@ Hard defaults; exceeding one requires a one-line justification in review.
 
 ## Commits
 
-- Subject: imperative mood, ≤ 50 chars, no period — `add laya gate to workflows`
+- Subject: imperative mood, ≤ 50 chars, no period — `document workflow setup`
 - Body (when non-trivial): what changed + why, wrapped at 72.
 - One logical change per commit; never mix refactor + feature.
 

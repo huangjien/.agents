@@ -6,18 +6,18 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/academy-guide/SKILL.md",
-      "skillFolderHash": "0df52fd48aa32cd843b5cec7561bf1395324f95c",
+      "skillFolderHash": "baddb91c315ea384f9191615054ba8026eb57ba2",
       "installedAt": "2026-09-26T15:50:39.149340Z",
-      "updatedAt": "2026-09-26T15:50:39.149340Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "algorithmic-art": {
       "source": "anthropics/skills",
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/algorithmic-art/SKILL.md",
-      "skillFolderHash": "f09ab329519df65c4f9165c47cddc97121cd7ca6",
+      "skillFolderHash": "4aef6bcad51d058ec32b1acb9da436851863e56e",
       "installedAt": "2026-09-26T15:50:39.149540Z",
-      "updatedAt": "2026-09-26T15:50:39.149540Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "brainstorming": {
       "source": "local",
@@ -33,18 +33,18 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/brand-guidelines/SKILL.md",
-      "skillFolderHash": "9229bfe2bf4d36a7af0453a36ec761c663d23783",
+      "skillFolderHash": "1dc8bd3584b80568edae7da16382363e24ecf0f0",
       "installedAt": "2026-09-26T15:50:39.149650Z",
-      "updatedAt": "2026-09-26T15:50:39.149650Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "canvas-design": {
       "source": "anthropics/skills",
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/canvas-design/SKILL.md",
-      "skillFolderHash": "8f90562c45990722c8094bae9d8a20dea3678ff8",
+      "skillFolderHash": "95095faaee2ea943e85a5d1d562fde06841e835e",
       "installedAt": "2026-09-26T15:50:39.149759Z",
-      "updatedAt": "2026-09-26T15:50:39.149759Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "caveman": {
       "source": "mattpocock/skills",
@@ -61,9 +61,9 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/claude-api/SKILL.md",
-      "skillFolderHash": "8b7efd21ac80237bec17477ae03f4b0f0c07d2d6",
+      "skillFolderHash": "41fcafed54f1ea1cc72340cfc119d0b25e3e2c95",
       "installedAt": "2026-09-30T18:14:23.830508Z",
-      "updatedAt": "2026-10-10T15:20:23.460892Z"
+      "updatedAt": "2026-12-05T11:11:37.846630Z"
     },
     "clear-technical-communication": {
       "source": "local",
@@ -135,18 +135,18 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/discernment-nudge/SKILL.md",
-      "skillFolderHash": "5f1d39369205f57603bd76947eb7a3e20d703625",
+      "skillFolderHash": "290670f304c67cf36725d7612583cf203f7a4e50",
       "installedAt": "2026-09-26T15:50:39.150104Z",
-      "updatedAt": "2026-09-26T15:50:39.150104Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "doc-coauthoring": {
       "source": "anthropics/skills",
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/doc-coauthoring/SKILL.md",
-      "skillFolderHash": "87e755ed37ce21d531b39473cea150e2ff0cb34a",
+      "skillFolderHash": "d9df960e61fe2bafe9183e37de6f9f6b73b74087",
       "installedAt": "2026-09-26T15:52:01.531031Z",
-      "updatedAt": "2026-09-26T15:52:01.531031Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "docs-first": {
       "source": "local",
@@ -162,18 +162,18 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/docx/SKILL.md",
-      "skillFolderHash": "ee44479bcf5b63477f03cd6cdf2e557972f54e50",
+      "skillFolderHash": "1ee48004300dcd1b30aa2aec2246c0b4f54c5f89",
       "installedAt": "2026-09-26T15:52:01.531307Z",
-      "updatedAt": "2026-10-10T15:20:23.460892Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "frontend-design": {
       "source": "anthropics/skills",
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/frontend-design/SKILL.md",
-      "skillFolderHash": "9a26a4f873032f705fe94105f2c1483dc6a8e987",
+      "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
       "installedAt": "2026-09-26T15:50:39.150212Z",
-      "updatedAt": "2026-09-26T15:50:39.150212Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "grill-with-docs": {
       "source": "mattpocock/skills",
@@ -190,7 +190,7 @@
       "sourceUrl": "",
       "sourceType": "filesystem",
       "skillPath": "skills/i-have-adhd/SKILL.md",
-      "skillFolderHash": "09ec40f92283ffcc4e8ae267a12955708b948154",
+      "skillFolderHash": "dd962ab32331e61568e4787fd5a6c5b62c116bd0",
       "installedAt": "2026-09-26T15:40:36.079887Z",
       "updatedAt": "2026-09-26T15:40:36.079887Z"
     },
@@ -209,16 +209,16 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/internal-comms/SKILL.md",
-      "skillFolderHash": "e5106cb7921bc017b151c661e930f2d59f3c4c25",
+      "skillFolderHash": "9869687dcf6deb6802ca88ac11e67b6f7278017a",
       "installedAt": "2026-09-26T15:50:39.150297Z",
-      "updatedAt": "2026-09-26T15:50:39.150297Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "karpathy-engineer": {
       "source": "local",
       "sourceUrl": "",
       "sourceType": "filesystem",
       "skillPath": "skills/karpathy-engineer/SKILL.md",
-      "skillFolderHash": "d25431745ef873fb4e09ae29d8bfb9a9de3d568e",
+      "skillFolderHash": "f6858b7ff31862f62daaab7c55e6faa052be9d91",
       "installedAt": "2026-10-10T08:13:48.277973Z",
       "updatedAt": "2026-10-10T00:00:00.000Z"
     },
@@ -227,9 +227,9 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/mcp-builder/SKILL.md",
-      "skillFolderHash": "36e596d2525fdcde7d1f61f909711123b4e911b3",
+      "skillFolderHash": "ea6e4d7bc108b44b3009129688049e23d801f0f3",
       "installedAt": "2026-09-26T15:52:01.531492Z",
-      "updatedAt": "2026-09-26T15:52:01.531492Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "orca-cli": {
       "source": "stablyai/orca",
@@ -255,18 +255,18 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/pdf/SKILL.md",
-      "skillFolderHash": "45eac825c96ade02aa4cdf9b15cf037f52c0aa55",
+      "skillFolderHash": "ff7f37394819e5fa311324f953e3c0053a12309d",
       "installedAt": "2026-09-26T15:52:01.531624Z",
-      "updatedAt": "2026-10-10T15:20:23.460892Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "pptx": {
       "source": "anthropics/skills",
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/pptx/SKILL.md",
-      "skillFolderHash": "56e981ae66d2f7929a7f8895ab86304bbb90125d",
+      "skillFolderHash": "1c0176bffc8752e4c4a22eaa8e142a55cc178990",
       "installedAt": "2026-09-26T15:52:01.531871Z",
-      "updatedAt": "2026-10-10T15:20:23.460892Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "quality-verification": {
       "source": "local",
@@ -337,9 +337,9 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/skill-creator/SKILL.md",
-      "skillFolderHash": "6c82119768baf5fcec3b9248ff8019b30ab0cd3e",
+      "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
       "installedAt": "2026-09-30T18:14:16.676219Z",
-      "updatedAt": "2026-09-30T18:14:16.676219Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "skill-wiki": {
       "source": "local",
@@ -355,9 +355,9 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/slack-gif-creator/SKILL.md",
-      "skillFolderHash": "5323b51cc3e3619467a3973dbe0bf69eba4b1679",
+      "skillFolderHash": "c61d2f7bb6334b68a6936ad3f41ebfc7cb76fe2a",
       "installedAt": "2026-09-26T15:50:39.150383Z",
-      "updatedAt": "2026-09-26T15:50:39.150383Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "tdd": {
       "source": "mattpocock/skills",
@@ -374,9 +374,9 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/theme-factory/SKILL.md",
-      "skillFolderHash": "9df58a21f63cc482b01757c9f8700af35ab050f9",
+      "skillFolderHash": "e05534d132fb1b21f9917840874758e30f0a9b1a",
       "installedAt": "2026-09-26T15:52:01.532673Z",
-      "updatedAt": "2026-09-26T15:52:01.532673Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "to-issues": {
       "source": "mattpocock/skills",
@@ -467,9 +467,9 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/web-artifacts-builder/SKILL.md",
-      "skillFolderHash": "521403d62aa29daa9b83f4ae72aac1dbfe2daa4b",
+      "skillFolderHash": "821b94f16c123d5f12e4e72eda9f7a162e2698f6",
       "installedAt": "2026-09-26T15:52:01.532921Z",
-      "updatedAt": "2026-09-26T15:52:01.532921Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "web-design-guidelines": {
       "source": "vercel-labs/agent-skills",
@@ -485,9 +485,9 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/webapp-testing/SKILL.md",
-      "skillFolderHash": "87430669ea9964d602df0c4f493a5613a5c81d8f",
+      "skillFolderHash": "5ffb7dc66b9fd4c25c3e400a4c00da99a349b714",
       "installedAt": "2026-09-26T15:52:01.533075Z",
-      "updatedAt": "2026-09-26T15:52:01.533075Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "writing-guidelines": {
       "source": "vercel-labs/agent-skills",
@@ -503,9 +503,9 @@
       "sourceUrl": "https://github.com/anthropics/skills.git",
       "sourceType": "github",
       "skillPath": "skills/xlsx/SKILL.md",
-      "skillFolderHash": "bc3d102794eb7fe1bba089d32bdc62f169840fa3",
+      "skillFolderHash": "aad9fca510bd437479fdd5f55cbd70247f7b5780",
       "installedAt": "2026-09-26T15:52:01.533238Z",
-      "updatedAt": "2026-10-10T15:20:23.460892Z"
+      "updatedAt": "2026-12-05T11:45:00.000000Z"
     },
     "zoom-out": {
       "source": "mattpocock/skills",

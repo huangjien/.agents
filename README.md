@@ -185,7 +185,6 @@ Global rules live as VS Code instruction files in
 `~/.copilot/instructions/`. Enable them via the
 `chat.instructionsFilesLocations` setting:
 
-- `gsd-protocol.instructions.md` — 万能开发协议
 
 Copilot loads Major orchestrator routing via `~/AGENTS.md` (auto-discovered),
 not via this directory.

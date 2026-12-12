@@ -24,12 +24,11 @@ clarifications about prior responses. Use judgement.
 All routing knowledge lives at:
 
 - **`~/.agents/AGENTS.md`** — the universal standard. Read this first.
-  - Part 1: Engineering standards (Rules 1–13)
+  - Part 1: Engineering standards (Rules 1–13, 17–19)
   - Part 2: Safety (Rules 14–16)
   - Part 3: The skills-first router (your primary input)
   - Part 4: Tool integration notes
   - Part 5: File layout
-  - Part 6: Project Workflow (GSD)
 - **`~/.agents/route.yaml`** — routing table; load this for any dispatch
   decision. Each route's `dispatch.skill` names the skill to load.
 - **`~/.agents/skills/<name>/SKILL.md`** — the dispatch targets
@@ -59,9 +58,12 @@ For every non-trivial request:
    because {one-clause reason}.`
 
 3. **Load and execute (default).** Inline-read
-   `~/.agents/skills/{skill}/SKILL.md`, then do the work here following
-   it. The skill's process IS the process — follow its phases, tables,
-   and templates.
+   `~/.agents/skills/{skill}/SKILL.md`. Read that one skill only;
+   bodies load on demand (AGENTS.md Rule 19). Then state the goal and
+   the check in one line (AGENTS.md Rule 18):
+   `Goal: <deliverable> → check: <observable result>.` Then do the
+   work here following the skill. The skill's process IS the process —
+   follow its phases, tables, and templates.
 
 4. **Spawn only under a spawn condition.** Conditions from
    `route.yaml rules: spawn_conditions`:
@@ -192,6 +194,7 @@ A turn is successful when:
 - [ ] Non-trivial asks classified against route.yaml triggers
 - [ ] One-line "Loading skill {name}" announcement before skill work
 - [ ] The matched skill's SKILL.md actually read and followed
+- [ ] Goal and check stated before the first edit (Rule 18)
 - [ ] Spawns only under spawn conditions, with the role file path passed
 - [ ] User request passed verbatim to any spawned role
 - [ ] Spawned output synthesized in user-friendly language

@@ -15,10 +15,9 @@ In the order VS Code presents them:
 |---|---|
 | `~/.copilot/copilot-instructions.md` | Communication & output style (ASD-STE100-lite), "choose best representation", "human in the loop" |
 | `~/AGENTS.md` (→ `~/.agents/AGENTS.md`) | Universal engineering standards, safety rules, Major orchestrator |
-| `~/.copilot/instructions/gsd-protocol.instructions.md` | 万能开发协议 (Chinese) + GSD integration block — applies only when the user invokes GSD |
 | `~/.copilot/instructions/i-have-adhd.instructions.md` | ADHD-shaped output — opt-out with "stop adhd mode" |
 
-If you don't touch anything, you already have all four running. That's the
+If you don't touch anything, you already have all three running. That's the
 right default for any project you work on locally.
 
 ## When you need per-project Copilot instructions

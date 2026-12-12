@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ~/.agents/bin/test-hub — static test harness for the hub.
 # Covers workflows, bin/ scripts, route.yaml schema, skill frontmatter,
-# laya wiring, and prose style. Exits 0 on PASS, 1 on FAIL.
+# and prose style. Exits 0 on PASS, 1 on FAIL.
 
 set -uo pipefail
 HUB="${HOME}/.agents"

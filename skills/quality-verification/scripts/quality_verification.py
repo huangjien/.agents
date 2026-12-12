@@ -977,6 +977,56 @@ def _policy_checks(
     return findings
 
 
+CENTRAL_ARTIFACTS_SUBDIR = "artifacts"
+
+
+def _central_skill_dir() -> Path:
+    """The skill's central home (parent of scripts/)."""
+    return Path(__file__).resolve().parent.parent
+
+
+def _mirror_artifacts(project_root: Path, log_dir: Path) -> str | None:
+    """Mirror this run's artifacts into the skill's central place.
+
+    Layout: <skill>/artifacts/<project-name>/
+      - config.json        the project's runner config (central record)
+      - coverage.log       coverage output parsed by the gates
+      - cache.json         runner cache
+      - report.json        JSON summary (when the project writes one here)
+      - logs/*.log         raw per-command run logs
+      - coverage-html/     coverage HTML report (coverage/lcov-report)
+
+    Returns the destination directory, or None when there was nothing to
+    mirror. Re-runs overwrite in place, so the central copy always reflects
+    the latest run.
+    """
+    dest = _central_skill_dir() / CENTRAL_ARTIFACTS_SUBDIR / project_root.name
+    dest.mkdir(parents=True, exist_ok=True)
+    qv_dir = project_root / ".quality-verification"
+    copied = []
+
+    for name in ("config.json", "coverage.log", "cache.json", "report.json"):
+        source = qv_dir / name
+        if source.exists():
+            shutil.copy2(source, dest / name)
+            copied.append(name)
+
+    if log_dir.exists():
+        shutil.copytree(log_dir, dest / "logs", dirs_exist_ok=True)
+        copied.append("logs/")
+
+    html_report = project_root / "coverage" / "lcov-report"
+    if html_report.exists():
+        shutil.copytree(
+            html_report, dest / "coverage-html", dirs_exist_ok=True
+        )
+        copied.append("coverage-html/")
+
+    if not copied:
+        return None
+    return str(dest)
+
+
 def main(argv: Iterable[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="quality_verification.py",
@@ -1025,6 +1075,12 @@ def main(argv: Iterable[str] | None = None) -> int:
         "--modules",
         nargs="+",
         help="Specific modules to run (default: all configured modules).",
+    )
+    parser.add_argument(
+        "--no-central",
+        action="store_true",
+        help="Do not mirror artifacts (config, logs, coverage HTML) into the "
+        "skill's central artifacts directory.",
     )
     args = parser.parse_args(list(argv) if argv is not None else None)
 
@@ -1202,6 +1258,11 @@ def main(argv: Iterable[str] | None = None) -> int:
         args.json_out.parent.mkdir(parents=True, exist_ok=True)
         args.json_out.write_text(json.dumps(summary, indent=2), encoding="utf-8")
         print(f"\nWrote JSON report: {args.json_out}")
+
+    if not args.dry_run and not args.no_central:
+        central = _mirror_artifacts(project_root, log_dir)
+        if central:
+            print(f"Mirrored artifacts to: {central}")
 
     failed = any(
         not (r.lint_ok and r.test_ok) and not r.skipped and not r.cache_hit

@@ -216,6 +216,19 @@ rules:
       there. In-context beats spawning because cross-domain context
       helps and spawning duplicates the whole scaffold.
 
+  - name: skill_on_demand
+    description: >
+      Read one skill body: the one the route matched. Default context
+      carries names, one-line purposes, and paths — never playbooks.
+      A skill past one read splits into SKILL.md plus references/.
+
+  - name: state_goal_first
+    description: >
+      On multi-step work, state the goal and the check in one line
+      before the first edit or command. Format: `Goal: <deliverable>
+      → check: <observable result>.` State your reading; do not ask
+      for permission. Skip it for one-line answers and trivial lookups.
+
   - name: spawn_conditions
     description: >
       Spawn a role ONLY when one of these holds: (1) fresh_verification —

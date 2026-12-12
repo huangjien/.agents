@@ -7,14 +7,15 @@ session: archive retention rules for ~/.agents/.archive/
 # 2026-10-10 — archive retention policy
 
 `~/.agents/.archive/` holds per-session backups of files modified
-during cleanup / consolidation / retirement work. As of 2026-10-10
-the directory holds 164 KB across 3 dated subdirs:
+during cleanup / consolidation / retirement work. After the 2026-11-21
+cleanup, the directory holds about 256 KB across 4 dated subdirs:
 
 | Subdir | Size | Contents |
 |---|---|---|
-| `instructions-pre-consolidation-2026-10-10/` | 24 KB | Pre-consolidation originals of `copilot-instructions.md.bak`, `gsd-protocol.instructions.md.bak`, `major-routing.instructions.md.bak`, `copilot-template.md.bak` |
+| `instructions-pre-consolidation-2026-10-10/` | 20 KB | Pre-consolidation Copilot instructions, template, and routing files |
 | `claude-removal-2026-10-10/` | 64 KB | Pre-retirement versions of `AGENTS.md`, `install.sh`, `route.yaml`, `README.md`, `adapters/README.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, `~/.copilot/copilot-instructions.md`, `~/.claude/CLAUDE.md` |
-| `audit-fix-2026-10-10/` | 76 KB | Pre-fix versions of `AGENTS.md`, `verify-global-agents`, `gsd-protocol.instructions.md`, `deploy-to-vercel/SKILL.md`, `run_eval.py`, `react-native-skills/SKILL.md`, `react-view-transitions/SKILL.md`, `ui-ux-pro-max.bak` |
+| `audit-fix-2026-10-10/` | 160 KB | Pre-fix hub files, tool checks, role wrappers, skill files, and eval script |
+| `wiki-splits-2026-10-10/` | 12 KB | Original clear-technical-communication skill before its docs were split |
 
 ## Why backups exist
 
@@ -37,11 +38,10 @@ created it** unless any of these triggers fires:
   session's changes (signals the session's verdict may be wrong)
 - The user explicitly asks to keep the backup longer
 
-For 2026-10-10 archives, the **first eligible prune date is
-2026-11-09** (30 days from the session date). The audit-fix
-note, instructions-consolidation note, claude-removal note, and
-P6-decision note are all currently stable (no edits since creation);
-they qualify for the standard 30-day window.
+For the 2026-10-10 archives, the first eligible prune date was
+2026-11-09. The audit-fix, instructions-consolidation, and
+claude-removal notes had passed the 30-day threshold; the wiki-splits
+archive follows the same rule from its own session date.
 
 ## Trigger check before pruning
 

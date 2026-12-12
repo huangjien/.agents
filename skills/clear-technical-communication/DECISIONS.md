@@ -23,12 +23,10 @@ artifacts may not be discoverable in all clients.
 slim-pointer file).
 **Rationale:** it is the file VS Code Copilot reads for always-on
 behavior, and the system already uses it. Editing it preserves the
-existing structure (a thin pointer to `~/AGENTS.md` plus the GSD
-instructions link).
+existing structure (a thin pointer to `~/AGENTS.md`).
 **Change made:** appended a 12-bullet "Default behavior for technical
 communication" section under a new `## Default behavior for technical
-communication` heading. The existing pointer and the GSD reference are
-untouched.
+communication` heading. The existing pointer is untouched.
 
 ## 13.3 — Invocation model
 
@@ -59,8 +57,8 @@ avoids overlap with `internal-comms` (general status reports),
 
 **Date:** 2026-10-10
 **Decision:** follow the user's request language automatically.
-**Rationale:** the user's `AGENTS.md` and the `gsd-protocol` are
-mixed-language friendly; the skill itself is written in English but
+**Rationale:** the user's `AGENTS.md` is mixed-language friendly; the skill itself
+is written in English but
 its `<process>` is language-neutral. No language switch is hard-coded.
 
 ## 13.6 — Visual artifacts

@@ -50,6 +50,18 @@ Before implementing:
 - If a change might break something and you cannot verify, flag the risk.
 - Silent failures are worse than loud failures. Prefer explicit error reporting.
 
+### 18. Confirm the Task Before Starting Work
+
+**On multi-step work, state the goal and the check in one line before the first edit or command.**
+
+- Format: `Goal: <deliverable> → check: <observable result>.` One line, no preamble.
+- State your reading; do not ask for permission. The user corrects it if wrong.
+- A wrong reading caught here costs one line. Caught later, it costs a rewrite.
+- This line is the first action line. It replaces a preamble; it is not a recap.
+- Rule 4 turns this line into a plan. The router picks the skill; Rule 19 decides how much of it enters context.
+- Destructive work still waits for the Rule 16 checkpoint.
+- Skip it for one-line answers and trivial lookups.
+
 ## Coding — when you write
 
 ### 2. Simplicity First
@@ -99,6 +111,28 @@ The test: Every changed line should trace directly to the user's request.
 - When in Rome, code as the Romans do.
 - Repo has no lint/format tooling of its own → follow `~/.agents/STYLE.md`
   (hub default: naming, size caps, patterns, commit style).
+
+### 17. Fiction Adaptations Keep the Work's Title and Its Ending
+
+**When adapting fiction, the adaptation serves the work, not the pitch.**
+This covers novels, short stories, folk tales, plays, and any work with a plot.
+
+- Title: use the work's OWN title, translated into the target language, with
+  the author after it (e.g. 《忙碌经纪人的罗曼史》｜欧·亨利). Do not restate
+  the plot, name the ending, or promise the twist.
+- No spoiler before the reveal. Nothing before the original's own reveal may
+  state or hint at the ending. This covers the hook, section headings,
+  captions, chapter titles, and cover or thumbnail prompts. It also covers
+  packaging titles, tags, and description openings. A heading that announces
+  a twist ("反转…", "twist explained") is itself a spoiler.
+- Open the way the original opens. Discussion of the ending is allowed only
+  after a line that says the discussion exists.
+- The rule binds generated copy too: drafting prompts, packaging prompts,
+  Shorts hooks, and selection-judge reasons must carry it, not just the
+  human-edited source.
+- Stay faithful to the source otherwise: narrative voice, dialogue, and the
+  original's order of revelations; abridge rather than rewrite. Record
+  author, title, edition, translator (if any), and source.
 
 ## Verification — before you claim done
 
@@ -197,9 +231,20 @@ Strong success criteria let you loop independently. Weak criteria ("make it work
 - Each stage should be independently verifiable and recoverable.
 - If a workflow is interrupted, it should be resumable from the last completed stage — not from scratch.
 
+### 19. Skills Load on Demand
+
+**A skill body enters the context when the route names it. Always-loaded files carry universal rules and pointers, not playbooks.**
+
+- The router reads `SKILL.md` at dispatch time. It never preloads the library.
+- Default context holds universal rules plus name, one-line purpose, and path. Nothing more.
+- Point at a skill rather than pasting its playbook. Pasted copies drift from their source.
+- A skill too large for one read splits into `SKILL.md` plus `references/`. Load the reference the step needs.
+
 ---
 
 ## Output Style
+
+When producing a report, save it as an HTML file under `/tmp/` and open the saved file in the default system browser.
 
 > Communication patterns that shape how the agent talks to the user.
 > Apply these alongside the numbered engineering rules above.
@@ -226,7 +271,7 @@ Canonical copy: **this file** (the hub). On-demand skill copy:
 
 **Rules:**
 
-1. **Lead with the next action.** First line is something the reader can do — a command, path, snippet, or named next step. No preamble.
+1. **Lead with the next action.** First line is something the reader can do — a command, path, snippet, or named next step. No preamble. On multi-step work, the goal-and-check line is that first line.
 2. **Number multi-step work.** If it takes more than one step, use a numbered list. Each step is one bounded action. Fewest steps that still work beats a complete path abandoned.
 3. **End with one concrete next action** in under two minutes. Even "open the file" counts.
 4. **Suppress tangents.** Finish the first issue, then offer the second as a separate question. Mid-work questions get answered inline if you can, surfaced once at the end if you can't.
@@ -248,7 +293,7 @@ Canonical copy: **this file** (the hub). On-demand skill copy:
 
 **Pre-send check** — before sending, delete:
 
-1. The first sentence if it announces what you are about to do.
+1. The first sentence if it announces what you are about to do. Keep the goal-and-check line.
 2. The last sentence if it asks "anything else?" or recaps what just happened.
 3. Any "by the way" sidebar.
 4. Any hedging adverb adding no information ("perhaps", "might", "could possibly"). Keep a hedge that carries real uncertainty; deleting it manufactures confidence.
@@ -418,8 +463,8 @@ When a user sends a message:
      question-shaped shorts) → handle directly or route to
      investigation, do NOT dispatch further.
    - **Match found** → announce `Loading skill {skill} because {reason}`,
-     read the skill's `SKILL.md`, and execute the work in-context
-     following it.
+     read that skill's `SKILL.md` only, state the goal and check
+     (Rule 18), then execute the work in-context following it.
    - **Spawn condition holds** (`fresh_verification` → `reviewer`,
      `fanout_search` → `researcher`, or the user names a role) →
      announce `Spawning {role} because {condition}`. Then invoke the
@@ -441,6 +486,10 @@ When a user sends a message:
 4. **Spawn costs a duplicated context**: a spawned role re-pays the full
    scaffold and returns only a summary. Prefer in-context skill work.
 5. **No silent dispatch**: announce every skill load and every spawn.
+6. **One skill body at a time**: default context holds pointers only. The
+   router reads the matched `SKILL.md` when it dispatches (Rule 19).
+7. **State the goal first**: on multi-step work, the first line names the
+   deliverable and its check (Rule 18).
 
 ---
 
@@ -568,6 +617,8 @@ must be byte-identical to the directory name. VS Code silently drops skills
 whose names don't match the dir. See wiki pattern
 `PAT-20260906-skill-name-dir-mismatch`.
 
+Descriptions index the library. Bodies load on demand (Rule 19).
+
 When a skill's guidance shapes work you delivered, append one row to
 `~/.agents/wiki/skill-usage.md` (date, skill, tool). The log drives the
 periodic skill cull — see `wiki/notes/2026-10-13-skill-cull-candidates.md`.
@@ -583,6 +634,19 @@ Notable skills:
 - **`update-skills`** (`~/.agents/bin/update-skills`) — check all skills
   against their upstream source, list diffs, apply updates. Add `~/.agents/bin`
   to your shell PATH (or symlink to `/usr/local/bin/`) to invoke directly.
+- **`trellis-*`** — the 12-skill Trellis workflow family, installed globally from
+  `mindfold-ai/trellis` (CLI: `npm i -g @mindfoldhq/trellis`, binary `trellis` /
+  `tl`). **Only use them inside a project that has run `trellis init`** — they read
+  `.trellis/` (specs, tasks, workflow, workspace memory) and outside a Trellis
+  project they are inert, so do not route to them there. The set: `trellis-start`
+  (session context + task routing), `trellis-brainstorm`, `trellis-before-dev`
+  (spec injection before code), `trellis-check`, `trellis-update-spec`,
+  `trellis-break-loop`, `trellis-continue`, `trellis-finish-work`,
+  `trellis-session-insight` (`trellis mem` — cross-session memory),
+  `trellis-spec-bootstrap`, `trellis-channel` (multi-agent runtime, `trellis
+  channel`), `trellis-meta` (the entry point: Trellis architecture and
+  customization). Read `trellis-meta` first when the user mentions Trellis.
+  `trellis channel` and `trellis mem` need the global CLI; the rest read files.
 
 To add a new skill:
 
@@ -606,50 +670,3 @@ change is picked up by the live session.
 
 ---
 
-# Part 6 — Project Workflow (GSD)
-
-> Conventions for any project using the **GSD (Get-Shit-Done)** workflow.
-> Applies to a project's `docs/plans/` directory when milestone tracking is
-> in effect. Not strict engineering rules — operational conventions for
-> how milestone work is organised so version bumping stays deterministic.
-
-### 1. Every milestone has a `vX.Y/` subdirectory
-
-No flat milestone files in the repo root. `docs/plans/v0.1/`,
-`docs/plans/v1.0/`, etc. — each gets its own directory.
-
-### 2. Every milestone directory contains a `milestone-vX.Y-*.md` marker file
-
-The marker file's first line must read `*Status:** Complete|Planned` —
-exact syntax, this is what `sync_version.sh` parses. `Planned` means
-empty/draft; `Complete` means the milestone is shipped.
-
-### 3. `sync_version.sh --from-gsd` reads only completed milestones
-
-It finds the highest-versioned marker (by `vX.Y` semantic version) whose
-status line reads `*Status:** Complete`. Only those drive the package
-version. A `Planned` marker never ships; treat its directory as
-in-progress.
-
-### 4. New milestone checklist
-
-When starting a new milestone:
-
-- Create `docs/plans/vX.Y/` directory.
-- Create the marker file (`milestone-vX.Y-<slug>.md`) with `*Status:** Planned`.
-- Add the design doc and tasks doc alongside.
-- On completion: flip the marker to `*Status:** Complete`.
-- Update `docs/plans/index.md` (or the equivalent) to include the new
-  milestone row.
-
-### 5. No flat milestone layouts (deprecated)
-
-The older style was flat milestone files at the repo root (or any
-single directory without `vX.Y/` subdirs). That style doesn't drive
-`sync_version.sh` cleanly because each flat file needs hand-curated
-ordering, and the version bump becomes guesswork. New milestones
-go under `docs/plans/vX.Y/` per rules 1–4 above. When you migrate older
-flat-layout docs, move each into its correct `vX.Y/` directory. Base the
-choice on which milestone it covers. Then move the originals under
-`_archive/`. Treat any pre-existing flat-layout file as read-only
-until it has been migrated to a `vX.Y/` directory.

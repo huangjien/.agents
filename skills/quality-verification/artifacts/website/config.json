@@ -1,0 +1,26 @@
+{
+  "modules": [
+    {
+      "name": "website",
+      "path": ".",
+      "lint_cmd": ["pnpm", "lint"],
+      "test_cmd": [
+        "sh",
+        "-c",
+        "pnpm exec jest --silent --coverage --coverageReporters=text-summary 2>&1 | tee .quality-verification/coverage.log"
+      ],
+      "build_cmd": ["pnpm", "build"],
+      "auto_fix_lint": [["pnpm", "lint:fix"], ["pnpm", "format"]],
+      "coverage_log_path": ".quality-verification/coverage.log",
+      "coverage_total_regex": "^Statements\\s*:\\s*(\\d+\\.\\d+)%",
+      "min_total_coverage": 90,
+      "min_file_coverage": 0,
+      "file_scan_ignores": [".open-next/", ".wrangler/"],
+      "policy_checks": {
+        "secrets": true,
+        "log_secrets": true,
+        "iac": false
+      }
+    }
+  ]
+}
