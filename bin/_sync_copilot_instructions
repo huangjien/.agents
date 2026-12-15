@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Generate and verify the Copilot instruction copies from hub sources.
+
+`~/.copilot/instructions/` holds tool-local instruction files that some
+clients load instead of the hub's own files. Keeping them as hand-edited
+copies guarantees drift: the wiki already has a pattern for it
+(PAT-20260919-skill-duplication-drift).
+
+This script regenerates each copy from its hub source, or verifies that
+the copy matches.
+
+Usage:
+  bin/_sync_copilot_instructions          # verify only
+  bin/_sync_copilot_instructions --write  # regenerate
+
+Exit 1 on drift (verify mode) or on a write failure.
+"""
+import sys
+from pathlib import Path
+
+import yaml
+
+HUB = Path(__file__).resolve().parent.parent
+COPILOT_INSTRUCTIONS = Path.home() / ".copilot" / "instructions"
+
+# (source under the hub, destination under ~/.copilot/instructions,
+#  extra frontmatter the Copilot loader needs)
+COPIES = [
+    (HUB / "skills" / "i-have-adhd" / "SKILL.md",
+     COPILOT_INSTRUCTIONS / "i-have-adhd.instructions.md",
+     {"applyTo": "**"}),
+]
+
+# Frontmatter keys that belong to the hub's own skill format and have no
+# meaning for a Copilot instruction file.
+DROP = {"name", "license", "metadata", "disable-model-invocation"}
+
+
+def render(source: Path, extra: dict) -> str:
+    """Render a hub skill file as a Copilot instruction file."""
+    text = source.read_text()
+    if not text.startswith("---"):
+        return text
+    _, fm, body = text.split("---", 2)
+    meta = yaml.safe_load(fm) or {}
+    kept = {k: v for k, v in meta.items() if k not in DROP}
+    kept.update(extra)
+    head = yaml.safe_dump(kept, sort_keys=False, allow_unicode=True,
+                          default_flow_style=False).rstrip("\n")
+    return f"---\n{head}\n---\n{body.lstrip(chr(10)).rstrip()}\n"
+
+
+def main() -> int:
+    """Verify each copy, or regenerate it with --write."""
+    write = "--write" in sys.argv
+    problems = []
+    for src, dst, extra in COPIES:
+        if not src.is_file():
+            problems.append(f"missing source {src}")
+            continue
+        wanted = render(src, extra)
+        current = dst.read_text() if dst.is_file() else None
+        if current == wanted:
+            print(f"ok   {dst}")
+            continue
+        if write:
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(wanted)
+            print(f"wrote {dst}")
+        else:
+            problems.append(f"{dst} differs from {src} — "
+                            "run bin/_sync_copilot_instructions --write")
+    if problems:
+        print(f"copilot-instructions: {len(problems)} drift(s)")
+        for p in problems:
+            print(f"  {p}")
+        return 1
+    print("copilot-instructions: OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -27,7 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install pyyaml
+      - run: pip install pyyaml ruff
       - name: Symlink checkout to ~/.agents
         run: ln -s "$GITHUB_WORKSPACE" "$HOME/.agents"
       - name: bin/test-hub
@@ -65,7 +65,7 @@ jobs:
           while IFS= read -r -d '' f; do
             echo "checking $f"
             shellcheck -S error "$f" || status=1
-          done < <(for f in bin/* .githooks/pre-commit install.sh; do
+          done < <(for f in bin/* .githooks/pre-commit .githooks/commit-msg install.sh; do
                      [[ -f "$f" ]] || continue
                      head -1 "$f" | grep -q "bash" && printf '%s\0' "$f"
                    done)

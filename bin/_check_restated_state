@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""Keep the always-on instruction files free of restated state.
+
+AGENTS.md (and the root docs) are loaded into every session. Any table
+there that restates code, the filesystem, or another config file rots
+silently: nobody notices until the table is wrong.
+
+This check fails when a root doc restates state that a machine-readable
+source already owns:
+
+  - the route dispatch table (route.yaml owns it)
+  - the skill catalog (skills/ owns it)
+  - the file tree (the filesystem owns it)
+  - the symlink layout (install.sh owns it)
+
+Usage: bin/_check_restated_state [--root <dir>]
+Exit 1 on any violation.
+"""
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _hub import root_arg  # noqa: E402
+
+ROOT_DOCS = ["AGENTS.md", "STYLE.md"]
+TABLE_MARKERS = [
+    (re.compile(r"^\|\s*`?~?/?\.?agents/skills/", re.M),
+     "a table of skill paths"),
+    (re.compile(r"^\|\s*(laptop-admin|diagnose|karpathy-engineer|code-review"
+                r"|system-design|tdd|doc-templates|research-methods)\s*\|",
+                re.M), "a table of dispatch skills"),
+    (re.compile(r"^\s{3,}[├└]──", re.M), "an indented file tree"),
+    (re.compile(r"^\s*~\.[a-z]+/[^\s]*→", re.M), "a symlink list"),
+]
+
+
+def dispatch_skills(hub: Path) -> set[str]:
+    """The skills the route table dispatches to."""
+    route = yaml.safe_load((hub / "route.yaml").read_text())
+    skills = {r["dispatch"]["skill"] for r in route["routes"]}
+    skills.add(route["fallback"]["dispatch"]["skill"])
+    return skills
+
+
+def check(hub: Path) -> list[str]:
+    """Return the violations found in the root docs under hub."""
+    problems: list[str] = []
+    skills = dispatch_skills(hub)
+    for name in ROOT_DOCS:
+        p = hub / name
+        if not p.is_file():
+            continue
+        text = p.read_text()
+        for pattern, what in TABLE_MARKERS:
+            for m in pattern.finditer(text):
+                line = text[:m.start()].count("\n") + 1
+                problems.append(f"{name}:{line}: {what} — restates state "
+                                "that a machine-readable source owns")
+        for skill in skills:
+            if re.search(rf"^\|\s*{re.escape(skill)}\s*\|.*\|.*\|", text,
+                         re.M):
+                ln = text[:text.find(skill)].count("\n") + 1
+                problems.append(f"{name}:{ln}: dispatch table row for "
+                                f"'{skill}' — route.yaml owns this")
+    return problems
+
+
+def main() -> int:
+    """Check the hub root and report the violations."""
+    problems = check(root_arg())
+    if problems:
+        print(f"restated-state: {len(problems)} violation(s)")
+        for p in problems:
+            print(f"  {p}")
+        print("Replace the table with a pointer to the owning source.")
+        return 1
+    print("restated-state: OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

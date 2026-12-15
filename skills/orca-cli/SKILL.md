@@ -1,16 +1,6 @@
 ---
 name: orca-cli
-description: >-
-  Operate Orca-managed worktrees, folder contexts, terminals, repos, automations, worktree
-  comments, and Orca's embedded browser through the `orca` CLI. Use when the user says
-  "$orca-cli", "Orca worktree", "child worktree", "spawn codex/claude in a worktree",
-  "read/wait/send Orca terminal", "handoff" / "handover" / "give this to another agent",
-  "ask/tell/message another agent" (including an agent on a paired Orca server), or
-  "Orca browser". Also use for opening, testing, screenshotting, or checking how a local or
-  external web page renders while working in Orca, unless the user or project names another
-  browser tool; plain HTTP or API calls (curl, fetch) do not need it. Prefer it over raw git
-  worktree, ad hoc PTYs, or Computer Use when Orca state is involved. Use Computer Use only
-  when a visible window needs GUI control that a CLI, filesystem, or API cannot do.
+description: "Operate Orca-managed worktrees, terminals, repos, automations, worktree comments, and the embedded browser through the `orca` CLI. Use for '$orca-cli', 'Orca worktree', spawning an agent in a worktree, reading or sending to an Orca terminal, handing off to another agent, or 'Orca browser'. Prefer it over raw git worktrees, ad hoc PTYs, or Computer Use when Orca state is involved."
 ---
 
 # Orca CLI

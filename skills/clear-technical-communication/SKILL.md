@@ -1,6 +1,7 @@
 ---
 name: clear-technical-communication
-description: "Helps an AI coding agent communicate technical information clearly and choose an appropriate representation. Use for substantial communication tasks: explaining a technical concept or system, rewriting or reviewing documentation, creating design proposals / plans / runbooks / incident reports, comparing architectures or product options, explaining workflows, dependencies, or system relationships, choosing a representation for complex information, or producing learning material. Triggers: 'explain X', 'document this', 'compare A vs B', 'write a runbook', 'rewrite for clarity', 'technical design', 'incident report'."
+description: "Communicate technical information clearly and pick the right representation: explain a concept or system, rewrite or review docs, write a proposal, plan, runbook, or incident report, compare architectures or options, or produce learning material. Triggers: 'explain X', 'document this', 'compare A vs B', 'write a runbook', 'rewrite for clarity', 'technical design', 'incident report'."
+
 argument-hint: "[strictness=approximate|strict] [task]"
 allowed-tools: Read, Write, Edit, Bash, Glob, Grep
 ---

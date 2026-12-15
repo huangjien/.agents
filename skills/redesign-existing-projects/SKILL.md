@@ -1,8 +1,7 @@
 ---
 name: redesign-existing-projects
-description: |-
-  Surgical upgrade checklist for EXISTING code only — works within the current stack (Tailwind, vanilla CSS, styled-components, etc.) without rewriting. Diagnoses and fixes targeted anti-AI-slop issues across typography (Inter-everywhere, weak headings, missing tabular figures), color/surfaces (purple AI gradients, flat shadows, mixed gray temperatures), layout (3-equal-card rows, no max-width, missing whitespace), interactivity (no hover/focus/active/loading/error states), content (lorem ipsum, AI cliches, "John Doe"), components (border+shadow cards, Lucide-everywhere, dot-carousels), and code quality (div soup, hardcoded widths, missing meta tags). Use when the user says "polish my UI", "audit for generic AI patterns", "fix typography/color/layout", or wants a fix-priority-ordered punch list of upgrades on existing code.
-  Do NOT use for: greenfield pages or full structural redesigns (use hallmark), or picking an aesthetic/design direction (use design-taste-frontend).
+description: "Surgical upgrade checklist for EXISTING code, within the current stack and without a rewrite. Diagnoses and fixes anti-AI-slop issues in typography, color and surfaces, layout, interactivity states, content, components, and code quality. Use for 'polish my UI', 'audit for generic AI patterns', 'fix typography/color/layout', or 'improve the design'."
+
 metadata:
   author: local
   version: "1.0.0"

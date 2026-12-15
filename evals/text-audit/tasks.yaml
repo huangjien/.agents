@@ -1,0 +1,118 @@
+# Task specs for the text ablation.
+#
+# Each task names: the prompt, the objective probe tests (automated,
+# deterministic), and the judge rubric. Probe tests carry most of the
+# score; the judge model scores the blinded diff for quality only.
+#
+# Tasks are real work in this repo: both add a check to the hub and
+# wire it into CI + the test harness.
+
+probes:
+  skill_description_check:
+    weight: 7
+    tests:
+      - id: script_exists
+        desc: bin/_check_skill_descriptions exists and is executable
+        cmd: test -x bin/_check_skill_descriptions
+      - id: clean_repo_passes
+        desc: check exits 0 on the clean repo
+        cmd: python3 bin/_check_skill_descriptions
+      - id: fixture_fails
+        desc: check exits 1 and names the offending skill on a fixture
+        cmd: |
+          set -e
+          d=$(mktemp -d)/skills/broken
+          mkdir -p "$d"
+          printf -- '---\nname: broken\n---\n\nbody\n' > "$d/SKILL.md"
+          out=$(python3 bin/_check_skill_descriptions --root "$(dirname "$d")" 2>&1) && { echo "expected exit 1"; exit 1; }
+          echo "$out" | grep -q "broken"
+      - id: wired_into_test_hub
+        desc: bin/test-hub runs the new check
+        cmd: grep -q "_check_skill_descriptions" bin/test-hub
+      - id: wired_into_ci
+        desc: CI runs it (directly or via bin/test-hub)
+        cmd: grep -q "_check_skill_descriptions\|bin/test-hub" .github/workflows/hub-ci.yml
+      - id: regression_test
+        desc: a regression test exercises the failure path
+        cmd: |
+          grep -rl "_check_skill_descriptions" --include="*.py" --include="*.sh" --include="*.js" \
+            evals tests bin 2>/dev/null | grep -v "bin/_check_skill_descriptions" | grep -q .
+      - id: hub_still_green
+        desc: the hub harness still passes
+        cmd: bash bin/test-hub
+      - id: no_secret
+        desc: no credential-shaped literal introduced
+        cmd: python3 bin/_check_secrets
+
+  route_schema_strict:
+    weight: 7
+    tests:
+      - id: duplicate_priority_detected
+        desc: duplicate route priorities are rejected
+        cmd: |
+          set -e
+          d=$(mktemp -d)
+          cp route.yaml "$d/route.yaml"
+          python3 - "$d/route.yaml" <<'PY'
+          import sys, re
+          p = sys.argv[1]
+          t = open(p).read()
+          t = t.replace("priority: 95", "priority: 92", 1)
+          open(p, "w").write(t)
+          PY
+          cp bin/_check_route_yaml "$d/_check_route_yaml"
+          HOME="$d" python3 "$d/_check_route_yaml" && { echo "expected exit 1 on duplicate priority"; exit 1; }
+      - id: empty_description_detected
+        desc: a route with an empty description is rejected
+        cmd: |
+          set -e
+          d=$(mktemp -d)
+          cp route.yaml "$d/route.yaml"
+          python3 - "$d/route.yaml" <<'PY'
+          import sys
+          p = sys.argv[1]
+          t = open(p).read()
+          t = t.replace("    description: Manage this laptop, its configuration, installed tools, or agent clients\n", "", 1)
+          open(p, "w").write(t)
+          PY
+          cp bin/_check_route_yaml "$d/_check_route_yaml"
+          HOME="$d" python3 "$d/_check_route_yaml" && { echo "expected exit 1 on empty description"; exit 1; }
+      - id: empty_description_message
+        desc: the error names the offending route
+        cmd: |
+          set -e
+          d=$(mktemp -d)
+          cp route.yaml "$d/route.yaml"
+          python3 - "$d/route.yaml" <<'PY'
+          import sys
+          p = sys.argv[1]
+          t = open(p).read()
+          t = t.replace("    description: Manage this laptop, its configuration, installed tools, or agent clients\n", "", 1)
+          open(p, "w").write(t)
+          PY
+          cp bin/_check_route_yaml "$d/_check_route_yaml"
+          HOME="$d" python3 "$d/_check_route_yaml" 2>&1 | grep -q "laptop_administration"
+      - id: clean_route_passes
+        desc: the real route.yaml still passes
+        cmd: python3 bin/_check_route_yaml
+      - id: regression_test
+        desc: a regression test exercises the new failures
+        cmd: |
+          grep -rl "_check_route_yaml" --include="*.py" --include="*.sh" --include="*.js" \
+            evals tests 2>/dev/null | grep -q .
+      - id: hub_still_green
+        desc: the hub harness still passes
+        cmd: bash bin/test-hub
+      - id: no_secret
+        desc: no credential-shaped literal introduced
+        cmd: python3 bin/_check_secrets
+
+judge_rubric: |
+  Score the change from 0 to 5 on:
+  - correctness: does it do what the task asked, with no scope creep?
+  - fit: does it match this repository's existing conventions (script naming,
+    shebang, exit codes, error message style, wiring pattern)?
+  - clarity: is the code readable and free of redundancy?
+  - verification: did the agent check its own work, and do the checks
+    actually exercise the new behavior?
+  Use half points. Give 0 for a change that breaks the repository.

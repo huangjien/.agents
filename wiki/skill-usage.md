@@ -111,3 +111,6 @@ rows and overlapping scope become cull or merge candidates.
 | 2026-12-11 | laptop-admin | pi | macOS cache inventory and OrbStack status |
 | 2026-12-11 | software-maintenance | pi | Homebrew update, upgrade, and cleanup |
 | 2026-12-12 | laptop-admin | pi | Hub AGENTS.md Part 1 gained Rule 18 (state goal and check before multi-step work) and Rule 19 (skills load on demand); propagated to opencode/copilot Major role files, i-have-adhd copies, and skill-lock hashes |
+| 2026-12-12 | video, skill-wiki | pi | B 站自动投稿修复：PAT-20261212-duplicate-uploader-before-grep 记录（SKILL/CLI 文本误导源已修） |
+//
+| 2026-12-13 | video | omp | 李世民 film: review warns → overlay adaptive-ink + viewport-canvas fix (scripts/pillow-text-overlay.py), restored zh picture set from en copies, 4-version delivery + publish |

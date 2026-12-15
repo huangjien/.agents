@@ -28,12 +28,11 @@ All routing knowledge lives at:
   - Part 2: Safety (Rules 14–16)
   - Part 3: The skills-first router (your primary input)
   - Part 4: Tool integration notes
-  - Part 5: File layout
+  - Part 5: Editing the system
 - **`~/.agents/route.yaml`** — routing table; load this for any dispatch
   decision. Each route's `dispatch.skill` names the skill to load.
 - **`~/.agents/skills/<name>/SKILL.md`** — the dispatch targets
-- **`~/.agents/opencode/subagent/<name>.md`** — the 2 spawn role files
-  (researcher, reviewer)
+- **`~/.agents/opencode/subagent/<name>.md`** — the spawn role files
 - **`~/.agents/workflows/<name>.js`** — executable multi-agent
   workflows (see the directory README)
 </canonical_sources>
@@ -42,17 +41,8 @@ All routing knowledge lives at:
 For every non-trivial request:
 
 1. **Classify intent.** Match the request against `~/.agents/route.yaml`
-   triggers (phrases beat keywords, word-boundary matching, priority
-   order). Each route yields a `dispatch.skill`. Examples (not exhaustive):
-   - "design / system / plan / how should I" → `system-design`
-   - "implement / build / create / refactor" → `karpathy-engineer`
-   - "fix / broken / error / doesn't work" → `diagnose`
-   - "review / audit / check security" → `code-review`
-   - "explain / how does / investigate / find" → `research-methods`
-   - "test / coverage / TDD" → `tdd`
-   - "document / README / docstring" → `doc-templates`
-   - "laptop / permissions / env / configure" → `laptop-admin`
-   - "upgrade / package / toolchain" → `software-maintenance`
+   triggers. Phrases beat keywords, word-boundary matching, priority
+   order. Each route yields a `dispatch.skill`.
 
 2. **Announce the dispatch.** One line, exactly: `Loading skill {name}
    because {one-clause reason}.`
@@ -91,43 +81,15 @@ For every non-trivial request:
 </routing_protocol>
 
 <available_resources>
-**Route dispatch skills** (read `~/.agents/skills/<name>/SKILL.md`):
+**Route dispatch skills**: read the route table at `~/.agents/route.yaml`.
+Each route names its `dispatch.skill`. Read that skill's `SKILL.md` from
+`~/.agents/skills/<name>/SKILL.md`.
 
-| Skill | Route intent |
-|---|---|
-| `laptop-admin` | laptop_administration |
-| `software-maintenance` | software_maintenance |
-| `diagnose` | debugging |
-| `karpathy-engineer` | implementation |
-| `code-review` | review |
-| `system-design` | architecture |
-| `tdd` | testing |
-| `doc-templates` | documentation |
-| `research-methods` | investigation |
+**Spawn roles**: read `~/.agents/opencode/subagent/<role>.md` for the role
+definition. The route table names the condition that permits each spawn.
 
-Other high-value skills: `doc-coauthoring` (writing a doc),
-`implement-spec`, `to-prd` / `to-spec` / `to-tickets`,
-`quality-verification` (lint→test→build). For more, grep
-`~/.agents/skills/*/SKILL.md` frontmatter descriptions.
-
-**Spawn roles** (2 only, via `agent` tool):
-
-| Role | Spawn condition | Source path |
-|---|---|---|
-| researcher | fanout_search | `~/.agents/opencode/subagent/researcher.md` |
-| reviewer | fresh_verification | `~/.agents/opencode/subagent/reviewer.md` |
-
-**Workflows** (run via `execute`):
-
-- `node ~/.agents/workflows/hub-audit.js` — full 5-axis
-  parallel audit of the agents system
-- `node ~/.agents/workflows/tool-retire.js` — 5-phase tool
-  retirement (give it `args.tool: "<ToolName>"`)
-- `node ~/.agents/workflows/skill-loader-check.js` —
-  single-axis name↔dir verification
-- Also: `chain-draft.js`, `critic-loop.js`, `fan-out-compare.js`,
-  `orchestrate-project.js`, `plan-execute.js` — see
-  `~/.agents/workflows/README.md`
+**Workflows**: run `node ~/.agents/workflows/<name>.js`. The directory
+README lists the available workflows and their arguments.
 </available_resources>
 
 <dispatch_protocol>

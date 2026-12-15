@@ -1,0 +1,796 @@
+files:
+  AGENTS.md:
+    class: judgment
+    note: always-on root instruction
+  README.md:
+    class: human
+    note: human-facing overview
+  STYLE.md:
+    class: judgment
+    note: style standard
+  adapters/README.md:
+    class: code
+    note: restates install.sh wiring
+  adapters/codex.md:
+    class: code
+    note: restates install.sh wiring
+  adapters/gemini.md:
+    class: code
+    note: restates install.sh wiring
+  adapters/pi.md:
+    class: code
+    note: restates install.sh wiring
+  copilot/agents/researcher.agent.md:
+    class: judgment
+    note: role definition, loaded on demand
+  copilot/agents/reviewer.agent.md:
+    class: judgment
+    note: role definition, loaded on demand
+  copilot/copilot-instructions.md:
+    class: judgment
+    note: role definition, loaded on demand
+  copilot/major.agent.md:
+    class: judgment
+    note: role definition, loaded on demand
+  mcp/codebase-memory.md:
+    class: judgment
+    note: tool-specific agent instruction
+  memory/flutter-riverpod-autoDispose-timer-test-leak.md:
+    class: judgment
+    note: project memory, read on demand
+  opencode/agent/major.md:
+    class: judgment
+    note: role definition, loaded on demand
+  opencode/subagent/researcher.md:
+    class: judgment
+    note: role definition, loaded on demand
+  opencode/subagent/reviewer.md:
+    class: judgment
+    note: role definition, loaded on demand
+  route.yaml:
+    class: code
+    note: the routing table itself
+  skills/academy-guide/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/algorithmic-art/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/brainstorming/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/brand-guidelines/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/canvas-design/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/caveman/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/claude-api/SKILL.md:
+    class: vendor
+    note: upstream reference corpus
+  skills/clear-technical-communication/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/clear-technical-communication/references/eval-results-2026-10-10.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/clear-technical-communication/references/examples-and-evaluation.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/clear-technical-communication/references/representation-selection.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/clear-technical-communication/references/ste-inspired-writing.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/clear-technical-communication/templates/comparison.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/clear-technical-communication/templates/explanation.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/clear-technical-communication/templates/incident-report.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/clear-technical-communication/templates/technical-design.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/code-review/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/code-review/agents/openai.yaml:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/deploy-to-vercel/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/design-taste-frontend/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/devops-platform-integration/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/diagnose/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/discernment-nudge/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/doc-coauthoring/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/doc-templates/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/docs-first/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/docx/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/fiction-adaptation/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/frontend-design/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/grill-with-docs/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/i-have-adhd/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/implement-spec/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/implement-spec/agents/openai.yaml:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/improve-codebase-architecture/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/internal-comms/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/karpathy-engineer/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/laptop-admin/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/mcp-builder/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/orca-cli/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/orca-computer-use/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/orchestration/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/pdf/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/pptx/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/pr/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/pr/agents/openai.yaml:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/quality-verification/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/react-native-skills/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/react-view-transitions/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/react-view-transitions/references/css-recipes.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/react-view-transitions/references/implementation.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/react-view-transitions/references/nextjs.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/react-view-transitions/references/patterns.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/react-view-transitions/references/troubleshooting.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/redesign-existing-projects/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/refactor/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/research-methods/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/retro/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/retro/agents/openai.yaml:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/setup-matt-pocock-skills/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/show-me/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/skill-creator/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/skill-creator/agents/analyzer.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/skill-creator/agents/comparator.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/skill-creator/agents/grader.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/skill-creator/references/schemas.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/skill-wiki/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/slack-gif-creator/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/software-maintenance/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/system-design/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/tdd/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/theme-factory/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/to-issues/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/to-prd/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/to-spec/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/to-spec/agents/openai.yaml:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/to-tickets/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/to-tickets/agents/openai.yaml:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-before-dev/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-brainstorm/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-break-loop/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-channel/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-channel/references/command-reference.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-channel/references/forum.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-channel/references/progress-debugging.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-channel/references/workers.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-channel/references/workflows.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-check/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-continue/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-finish-work/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/claude-code/agents.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/claude-code/hooks.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/claude-code/multi-session.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/claude-code/overview.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/claude-code/ralph-loop.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/claude-code/scripts.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/claude-code/worktree-config.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/core/files.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/core/overview.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/core/scripts.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/core/specs.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/core/tasks.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/core/workspace.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/customize-local/add-project-local-conventions.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/customize-local/change-agents.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/customize-local/change-context-loading.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/customize-local/change-hooks.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/customize-local/change-skills-or-commands.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/customize-local/change-spec-structure.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/customize-local/change-task-lifecycle.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/customize-local/change-workflow.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/customize-local/overview.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/how-to-modify/add-agent.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/how-to-modify/add-command.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/how-to-modify/add-phase.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/how-to-modify/add-spec.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/how-to-modify/change-verify.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/how-to-modify/modify-hook.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/how-to-modify/overview.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/local-architecture/bundled-skills.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/local-architecture/context-injection.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/local-architecture/generated-files.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/local-architecture/multi-agent-channel.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/local-architecture/overview.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/local-architecture/spec-system.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/local-architecture/task-system.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/local-architecture/workflow.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/local-architecture/workspace-memory.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/meta/platform-compatibility.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/meta/self-iteration-guide.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/meta/trellis-local-template.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/platform-files/agents.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/platform-files/hooks-and-settings.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/platform-files/overview.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/platform-files/platform-map.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-meta/references/platform-files/skills-and-commands.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-session-insight/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-session-insight/references/cli-quick-reference.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-session-insight/references/triggering-patterns.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-spec-bootstrap/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-spec-bootstrap/references/mcp-setup.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-spec-bootstrap/references/repository-analysis.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-spec-bootstrap/references/spec-task-planning.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-spec-bootstrap/references/spec-writing.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-start/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/trellis-update-spec/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/triage/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/ui-ux-pro-max/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-cli-with-tokens/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-composition-patterns/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/candidates.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/data-collection.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/doctrine.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/observability-plus.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/playbooks/README.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/playbooks/ai-application.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/playbooks/api-service.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/playbooks/content-site.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/playbooks/ecommerce.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/playbooks/marketing.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/playbooks/saas.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/playbooks/sveltekit.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/recommendations.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/scanner-patterns.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/scoring.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/README.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/astro-edge-middleware-scope.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/astro-output-mode-and-isr.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/auth-preserving-parallelization.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/bot-protection-product-guardrails.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/build-minutes-monorepo-fanout.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/cache-components-static-shell-boundaries.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/cache-components-suspense-dedupe-pitfall.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/cdn-cache-auth-safety.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/cold-start-initialization-bundle.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/core-web-vitals-client-bottlenecks.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/database-egress-pooling-region.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/dynamic-rendering-traps.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/external-api-critical-path-platform.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/external-api-critical-path.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/fast-data-transfer-payloads.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/fluid-compute-caveats.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/function-duration-io-and-after.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/function-invocation-reduction.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/function-region-misconfiguration-ttfb.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/image-optimization-cost-control.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/isr-revalidation-static-generation.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/middleware-proxy-edge-cost.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/next-fetch-revalidate-floor.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/next-font-cls-self-hosting.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/next-heavy-ui-lazy-load-boundaries.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/next-image-lcp-preload-sizes.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/next-route-handler-get-cache-defaults.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/next-script-third-party-strategy.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/nextjs-version-cache-semantics.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/not-found-catchall-request-waste.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/nuxt-route-rules-cache-isr.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/observability-events-cost-attribution.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/post-response-work-waituntil.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/route-error-durable-offload.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/route-error-runtime-limits.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/runtime-cache-reusable-data.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/sveltekit-isr-prerender-safety.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/sveltekit-split-cold-start-tradeoff.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/usage-spike-triage.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/use-cache-date-stamp-isr-write-amplifier.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/use-cache-remote-shared-origin-data.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/support-topics/workflow-resumable-stream-routes.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/verification.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-optimize/references/voice.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/vercel-react-best-practices/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/web-artifacts-builder/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/web-design-guidelines/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/webapp-testing/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/writing-guidelines/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/xlsx/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/zoom-out/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  wiki/README.md:
+    class: human
+    note: session record, not agent context
+  wiki/index.md:
+    class: human
+    note: session record, not agent context
+  wiki/logs.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-archive-policy.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-audit-fixes.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-claude-removal.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-clear-tech-comm-skill-v1.0.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-clear-tech-comm-skill-v1.1.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-clear-tech-comm-skill-v1.2.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-copilot-major-and-specialists.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-instructions-consolidation.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-karpathy-skill-slimmed.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-workflow-tool-bug.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-10-workflows-dir.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-13-router-keyword-first.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-13-skill-cull-candidates.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-16-skill-dedup-candidates.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-16-skills-first-redesign.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-18-pstack-principles.md:
+    class: human
+    note: session record, not agent context
+  wiki/notes/2026-10-26-model-separation-and-loader-traps.md:
+    class: human
+    note: session record, not agent context
+  wiki/patterns/PAT-20260906-skill-name-dir-mismatch.md:
+    class: judgment
+    note: failure pattern, read on demand
+  wiki/patterns/PAT-20260919-skill-duplication-drift.md:
+    class: judgment
+    note: failure pattern, read on demand
+  wiki/patterns/PAT-20261010-absorbslim-ordering.md:
+    class: judgment
+    note: failure pattern, read on demand
+  wiki/patterns/PAT-20261010-skill-renamer-broke-frontmatter.md:
+    class: judgment
+    note: failure pattern, read on demand
+  wiki/patterns/PAT-20261026-channel-profile-grammar-block.md:
+    class: judgment
+    note: failure pattern, read on demand
+  wiki/patterns/PAT-20261205-adaptation-fidelity-gate.md:
+    class: judgment
+    note: failure pattern, read on demand
+  wiki/patterns/PAT-20261212-duplicate-uploader-before-grep.md:
+    class: judgment
+    note: failure pattern, read on demand
+  wiki/patterns/_TEMPLATE.md:
+    class: judgment
+    note: failure pattern, read on demand
+  wiki/skill-impact.md:
+    class: human
+    note: session record, not agent context
+  wiki/skill-usage.md:
+    class: human
+    note: session record, not agent context

@@ -24,8 +24,7 @@ At the start of any non-trivial request, read `~/.agents/route.yaml` with
 the Read tool. This is your routing table. If you read it this session
 already, reuse the cached copy.
 
-If `route.yaml` is missing or unreadable, fall back to the embedded defaults
-in `<embedded_defaults>` below.
+If `route.yaml` is missing or unreadable, see `<missing_route_yaml>`.
 
 ## Step 2 — Classify intent
 
@@ -170,38 +169,14 @@ choice regardless of keyword matching. Still announce.
 
 </do_not>
 
-<embedded_defaults>
+<missing_route_yaml>
 
-If `~/.agents/route.yaml` is missing, use these defaults:
+If `~/.agents/route.yaml` is missing or unreadable, do not guess a route
+from memory. Say that the routing table is unavailable and handle the
+request directly. Restore the file with `git checkout -- route.yaml`
+when the user asks.
 
-```yaml
-routes:
-  - intent: debugging
-    keywords: [fix, bug, error, broken, crash, failing, debug]
-    dispatch: { skill: diagnose }
-  - intent: implementation
-    keywords: [implement, build, create, add, write, refactor]
-    dispatch: { skill: karpathy-engineer }
-  - intent: review
-    keywords: [review, audit, check, security]
-    dispatch: { skill: code-review, spawn: reviewer }
-  - intent: architecture
-    keywords: [design, system, scalable, plan]
-    dispatch: { skill: system-design }
-  - intent: testing
-    keywords: [test, coverage, TDD]
-    dispatch: { skill: tdd }
-  - intent: documentation
-    keywords: [docs, README, document]
-    dispatch: { skill: doc-templates }
-  - intent: investigation
-    keywords: [explain, how, why, investigate, research]
-    dispatch: { skill: research-methods, spawn: researcher }
-fallback:
-  dispatch: { skill: research-methods, spawn: researcher }
-```
-
-</embedded_defaults>
+</missing_route_yaml>
 
 <self_check>
 

@@ -31,6 +31,8 @@ for s in "$HUB"/bin/*; do
 done
 
 note "== route.yaml schema =="
+# ROUTE_SKILLS_REQUIRED=0 relaxes the on-disk check for a deliberately
+# reduced catalog; the route table still has to parse.
 check "route.yaml schema" python3 "$HUB/bin/_check_route_yaml"
 
 note "== skill frontmatter (name = dir) =="
@@ -41,6 +43,39 @@ check "model separation" python3 "$HUB/bin/_check_model_separation"
 
 note "== prose style (STYLE.md) =="
 check "style-check" "$HUB/bin/style-check" --quiet
+
+note "== secrets (rule 14) =="
+check "secret-scan" python3 "$HUB/bin/_check_secrets"
+
+note "== size caps (STYLE.md) =="
+check "size-caps" python3 "$HUB/bin/_check_size_caps"
+
+note "== code rules (STYLE.md) =="
+check "code-rules" python3 "$HUB/bin/_check_code_rules"
+
+note "== ruff (hub-owned code) =="
+check "ruff" ruff check --no-cache --quiet "$HUB/bin" "$HUB/evals" "$HUB/workflows"
+
+note "== prose inventory (evals/text-audit) =="
+check "text-audit ledger coverage" python3 "$HUB/bin/_audit_text_inventory"
+
+note "== restated state in root docs =="
+check "restated-state" python3 "$HUB/bin/_check_restated_state"
+
+note "== always-on skill catalog =="
+check "skill-catalog" python3 "$HUB/bin/_check_skill_catalog"
+
+note "== tool-local instruction copies =="
+check "copilot-instructions" python3 "$HUB/bin/_sync_copilot_instructions"
+
+note "== orphaned prose =="
+check "orphaned-prose" python3 "$HUB/bin/_check_orphaned_prose"
+
+note "== check self-tests =="
+check "check self-tests" python3 "$HUB/evals/self-test/test_checks.py"
+
+note "== ablation tooling self-tests =="
+check "ablation tooling" python3 "$HUB/evals/text-audit/test_tooling.py"
 
 if [[ $FAIL -eq 0 ]]; then note "OVERALL: PASS"; else note "OVERALL: FAIL"; fi
 exit $FAIL

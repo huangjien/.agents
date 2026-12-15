@@ -1,6 +1,7 @@
 ---
 name: system-design
-description: Design systems and make technical decisions before implementation. Scoping gate, territory mapping, 2+ options with trade-offs, confidence-rated recommendation, step plan, vertical slice. Use when the user says "design", "how should I structure", asks for an architecture or approach, scope needs decomposition, a refactor touches multiple modules, or a tech-stack decision (library, pattern, schema) must be made.
+description: "Design systems and make technical decisions before implementation: scoping gate, territory mapping, two or more options with trade-offs, a confidence-rated recommendation, a step plan, and a vertical slice. Use when the user says 'design', 'how should I structure', asks for an architecture or approach, or a stack, pattern, or schema choice must be made."
+
 metadata:
   author: local
   version: "1.0.0"

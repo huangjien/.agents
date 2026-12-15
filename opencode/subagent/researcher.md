@@ -44,4 +44,3 @@ Spawned when:
 
 - Escalate to the user (ask) when a decision needs their values or goals.
 - Escalate to Major (return) when the work is out of scope for your role.
-  for many-option narrowing and privacy screening before cloud calls.

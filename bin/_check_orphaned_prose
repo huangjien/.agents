@@ -1,0 +1,117 @@
+#!/usr/bin/env python3
+"""Detect orphaned prose left behind when a file is retired or edited.
+
+Two failure classes, both observed in this repo:
+
+  - A dangling fragment: a line that continues a sentence above it
+    (indented under a list item) with no subject of its own. It appears
+    when a role file is cut down and one line is left behind.
+  - A pointer to a file that no longer exists.
+
+Both are silent: the file still parses, so nothing fails. The prose
+just says something wrong, or nothing.
+
+Usage: bin/_check_orphaned_prose [--root <dir>]
+Exit 1 on any finding.
+"""
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _hub import root_arg  # noqa: E402
+
+SKIP_DIR_PARTS = {".git", ".archive", ".deleted-skills-2026-09-12",
+                   ".ruff_cache", ".zcode", ".omo", ".orca-skill-digests",
+                   "__pycache__", "node_modules"}
+# Upstream-synced skills keep their own wording. The wiki records
+# history: it names files from other projects and from past states of
+# this one. Those references are not broken pointers.
+SKIP_PREFIXES = ("skills/", "wiki/", "evals/")
+
+# A line that starts lowercase and continues a bullet: a fragment.
+FRAGMENT = re.compile(r"^\s{2,}[a-z]")
+# A path reference to a repo file.
+PATH_REF = re.compile(r"`(~?/?[\w.@-]+(?:/[\w.@-]+)+/?)`")
+
+
+def candidates(hub: Path) -> list[Path]:
+    """The markdown files the hub owns."""
+    out = []
+    for p in hub.rglob("*.md"):
+        rel = p.relative_to(hub)
+        if any(part in SKIP_DIR_PARTS for part in rel.parts):
+            continue
+        if rel.as_posix().startswith(SKIP_PREFIXES):
+            continue
+        out.append(p)
+    return sorted(out)
+
+
+def check_fragments(path: Path, hub: Path, lines: list[str]) -> list[str]:
+    """Find a bullet line that follows a finished sentence.
+
+    A wrapped continuation keeps the sentence open, so the line above it
+    does not end with a full stop. A line that follows a finished
+    sentence, yet starts lowercase with no subject of its own, is an
+    orphan left behind when the text above it was cut down.
+    """
+    out = []
+    for i, line in enumerate(lines):
+        if not FRAGMENT.match(line):
+            continue
+        prev = lines[i - 1] if i else ""
+        if not prev.strip().startswith("- "):
+            continue
+        if not prev.rstrip().endswith((".", ":", "?")):
+            continue
+        out.append(f"{path.relative_to(hub)}:{i + 1}: orphaned fragment: "
+                   f"{line.strip()[:60]}")
+    return out
+
+
+def check_paths(path: Path, hub: Path, text: str) -> list[str]:
+    """Find references to hub paths that do not exist."""
+    out = []
+    for m in PATH_REF.finditer(text):
+        ref = m.group(1)
+        if ref.startswith("."):
+            continue
+        # "~/.agents/x" is the hub; "~/x" is a home-relative path the
+        # hub does not own.
+        if ref.startswith("~/.agents/"):
+            target = hub / ref[len("~/.agents/"):]
+        elif ref.startswith("~/"):
+            continue
+        else:
+            target = hub / ref
+        if not target.exists():
+            line = text[:m.start()].count("\n") + 1
+            out.append(f"{path.relative_to(hub)}:{line}: missing path: {ref}")
+    return out
+
+
+def check(hub: Path) -> list[str]:
+    """Return every orphaned-prose finding under hub."""
+    problems: list[str] = []
+    for path in candidates(hub):
+        text = path.read_text(errors="ignore")
+        problems += check_fragments(path, hub, text.splitlines())
+        problems += check_paths(path, hub, text)
+    return problems
+
+
+def main() -> int:
+    """Check the hub root and report the findings."""
+    problems = check(root_arg())
+    if problems:
+        print(f"orphaned-prose: {len(problems)} finding(s)")
+        for p in problems:
+            print(f"  {p}")
+        return 1
+    print("orphaned-prose: OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

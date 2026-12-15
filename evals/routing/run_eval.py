@@ -29,17 +29,25 @@ QUESTION_STARTERS = ("what", "why", "how", "where", "which", "who", "when",
                      "is", "are", "do", "does", "can")
 
 def _hit(trigger: str, prompt_lower: str) -> bool:
+    """True when trigger appears as a whole word in the lowercased prompt."""
     return re.search(r"\b" + re.escape(trigger.lower()) + r"\b",
                      prompt_lower) is not None
 
+
 def _first_word(prompt: str) -> str:
-    return prompt.split()[0].lower().strip(",.!?'\"") if prompt.split() else ""
+    """First word of the prompt, lowercased and stripped of punctuation."""
+    words = prompt.split()
+    return words[0].lower().strip(",.!?'\"") if words else ""
+
 
 def _is_greeting(prompt: str) -> bool:
+    """True when the prompt is a greeting or an identity question."""
     return (_first_word(prompt) in GREETINGS
             or any(ph in prompt.lower() for ph in IDENTITY_PHRASES))
 
+
 def keyword_route(prompt: str) -> str:
+    """Route a prompt to an intent name using route.yaml triggers."""
     p = prompt.lower()
     words = prompt.split()
     # phrase tier beats keyword tier; within a tier, priority wins (ROUTES
@@ -62,10 +70,13 @@ def keyword_route(prompt: str) -> str:
 
 # --- metrics ---------------------------------------------------------------
 def accuracy(preds, labels):
-    ok = sum(p == lab for p, lab in zip(preds, labels))
+    """Return (correct count, total) for parallel prediction/label lists."""
+    ok = sum(p == lab for p, lab in zip(preds, labels, strict=True))
     return ok, len(labels)
 
+
 def main():
+    """Run the routing eval and write report.md next to this script."""
     raw = (HERE / "prompts.jsonl").read_text().splitlines()
     data = [json.loads(line) for line in raw if line.strip()]
     labels = [d["label"] for d in data]
@@ -82,7 +93,7 @@ def main():
              f"| route.yaml keywords | {kw_ok}/{n} ({100 * kw_ok / n:.0f}%) |"]
 
     lines += ["", "## Keyword-router errors", ""]
-    for d, p, lab in zip(data, kw, labels):
+    for d, p, lab in zip(data, kw, labels, strict=True):
         if p != lab:
             lines.append(f"- `{d['prompt'][:60]}` → kw={p}, truth={lab}")
 

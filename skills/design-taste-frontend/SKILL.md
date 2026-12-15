@@ -1,8 +1,7 @@
 ---
 name: design-taste-frontend
-description: |-
-  Anti-slop frontend skill that PICK A DESIGN DIRECTION first — reads the brief (page kind, vibe words, audience, references), outputs a one-line "Design Read", sets three dials (VARIANCE 1–10, MOTION 1–10, DENSITY 1–10), then chooses between a real official design system (Fluent, Carbon, Polaris, GOV.UK, USWDS, shadcn, Primer, Material) and an honest aesthetic build (glassmorphism, bento, brutalism, editorial, dark tech, kinetic type). Use when the user asks "what should this look like?", wants a design *language* picked, references a brand aesthetic, or wants brief inference before code.
-  Do NOT use for: full structural redesigns with locked tokens (use hallmark), or surgical typography/color/layout upgrades to existing code (use redesign-existing-projects).
+description: "Pick a design direction before building a NEW frontend. Reads the brief, outputs a one-line Design Read, sets VARIANCE, MOTION, and DENSITY dials, then chooses an official design system (Fluent, Carbon, Polaris, GOV.UK, USWDS, shadcn, Primer, Material) or an honest aesthetic build. Use for 'what should this look like?', picking a design language, or a brief before code."
+
 metadata:
   author: local
   version: "1.0.0"

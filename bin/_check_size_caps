@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Enforce STYLE.md size caps mechanically (STYLE.md "Size limits").
+
+  file        400 lines
+  function     40 lines (excluding comments and docstrings)
+  parameters    4
+  nesting       3 levels
+
+Python is checked via the AST. Shell and JavaScript files get the file
+cap only (line count). Exceeding a cap is a review comment, not a
+silent pass — the check reports every violation.
+
+Exit 1 on any violation.
+"""
+import ast
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _hub import root_arg  # noqa: E402
+
+MAX_FILE_LINES = 400
+MAX_FUNCTION_LINES = 40
+MAX_PARAMS = 4
+MAX_NESTING = 3
+
+SKIP_DIR_PARTS = {".git", ".archive", ".deleted-skills-2026-09-12",
+                   ".ruff_cache", ".zcode", ".omo", ".orca-skill-digests",
+                   "__pycache__", "node_modules"}
+CODE_EXT = {".py", ".sh", ".js", ".mjs"}
+# Hub-owned code only; skills/ is upstream-synced vendor code.
+OWNED_PREFIXES = ("bin/", "evals/", "workflows/")
+# The self-test writes fixtures that break the caps on purpose.
+SKIP_FILES = ("evals/self-test/test_checks.py",)
+
+
+def code_files(hub: Path) -> list[Path]:
+    """The hub-owned code files under hub."""
+    out = []
+    for p in hub.rglob("*"):
+        if not p.is_file() or p.suffix not in CODE_EXT:
+            continue
+        rel = p.relative_to(hub)
+        if any(part in SKIP_DIR_PARTS for part in rel.parts):
+            continue
+        if not rel.as_posix().startswith(OWNED_PREFIXES):
+            continue
+        if rel.as_posix() in SKIP_FILES:
+            continue
+        out.append(p)
+    return sorted(out)
+
+
+def count_lines(text: str) -> int:
+    return len(text.splitlines())
+
+
+def function_lines(node: ast.FunctionDef | ast.AsyncFunctionDef,
+                   lines: list[str]) -> int:
+    """Body length in lines, excluding comments and docstrings."""
+    start = node.body[0].lineno
+    if (isinstance(node.body[0], ast.Expr)
+            and isinstance(node.body[0].value, ast.Constant)
+            and isinstance(node.body[0].value.value, str)):
+        start = node.body[0].end_lineno + 1
+    end = max((getattr(n, "end_lineno", None) or getattr(n, "lineno", 1))
+              for n in ast.walk(node))
+    span = lines[start - 1:end]
+    return sum(1 for ln in span
+               if ln.strip() and not ln.strip().startswith("#"))
+
+
+def max_nesting(node: ast.AST, depth: int = 0) -> int:
+    best = depth
+    for child in ast.iter_child_nodes(node):
+        if isinstance(child, (ast.If, ast.For, ast.While, ast.With,
+                              ast.Try, ast.ExceptHandler)):
+            d = max_nesting(child, depth + 1)
+        elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef,
+                                ast.ClassDef)):
+            d = max_nesting(child, depth)
+        else:
+            d = max_nesting(child, depth)
+        best = max(best, d)
+    return best
+
+
+def check_python(path: Path, rel: str) -> list[str]:
+    problems = []
+    text = path.read_text(errors="ignore")
+    lines = text.splitlines()
+    if count_lines(text) > MAX_FILE_LINES:
+        problems.append(f"{rel}: file has {count_lines(text)} lines "
+                        f"(cap {MAX_FILE_LINES})")
+    try:
+        tree = ast.parse(text)
+    except SyntaxError as e:
+        return [f"{rel}: syntax error: {e}"]
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        name = node.name
+        n = function_lines(node, lines)
+        if n > MAX_FUNCTION_LINES:
+            problems.append(f"{rel}:{node.lineno}: function '{name}' has "
+                            f"{n} lines (cap {MAX_FUNCTION_LINES})")
+        params = len(node.args.posonlyargs) + len(node.args.args) \
+            + len(node.args.kwonlyargs)
+        if node.args.vararg:
+            params += 1
+        if node.args.kwarg:
+            params += 1
+        if params > MAX_PARAMS:
+            problems.append(f"{rel}:{node.lineno}: function '{name}' has "
+                            f"{params} parameters (cap {MAX_PARAMS})")
+        depth = max_nesting(node)
+        if depth > MAX_NESTING:
+            problems.append(f"{rel}:{node.lineno}: function '{name}' nests "
+                            f"{depth} levels (cap {MAX_NESTING})")
+    return problems
+
+def main() -> int:
+    """Check the hub root and report the violations."""
+    hub = root_arg()
+    problems = []
+    for p in code_files(hub):
+        rel = str(p.relative_to(hub))
+        if p.suffix == ".py":
+            problems += check_python(p, rel)
+        else:
+            n = count_lines(p.read_text(errors="ignore"))
+            if n > MAX_FILE_LINES:
+                problems.append(f"{rel}: file has {n} lines "
+                                f"(cap {MAX_FILE_LINES})")
+    if problems:
+        print(f"size-caps: {len(problems)} violation(s)")
+        for p in problems:
+            print(f"  {p}")
+        return 1
+    print("size-caps: OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

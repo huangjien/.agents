@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Inventory of agent-facing prose in the hub.
+
+Every document an agent may read is listed with its byte size and its
+ledger class:
+
+  code      — restates code, types, or another file. Delete the prose.
+  enforce   — mechanically enforceable. Move to a check, then delete.
+  judgment  — irreducible judgment call. Keep, but only if concise.
+  human     — written for a human reader, not loaded by an agent.
+  vendor    — upstream-synced reference corpus, not hub prose.
+
+The ledger lives in evals/text-audit/ledger.yaml. This script fails when
+a file in scope has no ledger entry (coverage gap) so the inventory
+cannot silently drift, and when a ledger entry points at a file that no
+longer exists (stale entry).
+
+Usage: python3 bin/_audit_text_inventory [--markdown]
+Exit 1 on ledger coverage gap or stale entry.
+"""
+import sys
+from pathlib import Path
+
+import yaml
+
+HUB = Path(__file__).resolve().parent.parent
+LEDGER = HUB / "evals" / "text-audit" / "ledger.yaml"
+
+CLASSES = {"code", "enforce", "judgment", "human", "vendor"}
+
+ROOT_FILES = ["AGENTS.md", "README.md", "STYLE.md", "route.yaml"]
+DOC_DIRS = ["copilot", "opencode", "adapters", "mcp", "wiki", "memory"]
+SKIP_DIR_PARTS = {".git", ".archive", ".deleted-skills-2026-09-12",
+                   ".ruff_cache", ".zcode", ".omo", ".orca-skill-digests",
+                   "__pycache__", "node_modules", ".github"}
+# Upstream-synced corpora: reference data, not hub prose.
+VENDOR_PREFIXES = ("skills/claude-api/",
+                   "skills/canvas-design/canvas-fonts/")
+VENDOR_FILES = {"LICENSE.txt", "CHANGELOG.md"}
+
+
+def skills_scope() -> list[Path]:
+    """Skill entry points plus their own reference/template files."""
+    out: list[Path] = []
+    for d in sorted((HUB / "skills").iterdir()):
+        if not d.is_dir() or d.is_symlink():
+            continue
+        entry = d / "SKILL.md"
+        if entry.is_file():
+            out.append(entry)
+        for sub in ("references", "templates", "agents"):
+            p = d / sub
+            if not p.is_dir():
+                continue
+            for f in p.rglob("*"):
+                if f.is_file() and f.suffix in {".md", ".yaml", ".yml"}:
+                    out.append(f)
+    return out
+
+
+def collect() -> list[Path]:
+    files = {HUB / n for n in ROOT_FILES if (HUB / n).is_file()}
+    for d in DOC_DIRS:
+        for p in (HUB / d).rglob("*"):
+            if p.is_file() and p.suffix in {".md", ".yaml", ".yml"}:
+                files.add(p)
+    files |= set(skills_scope())
+    return sorted(files)
+
+
+def rel(p: Path) -> str:
+    return str(p.relative_to(HUB))
+
+
+def is_vendor(r: str) -> bool:
+    return r.startswith(VENDOR_PREFIXES) or r.endswith(VENDOR_FILES)
+
+
+def main() -> int:
+    ledger = {}
+    if not LEDGER.is_file():
+        print(f"no ledger at {LEDGER.relative_to(HUB)}; run "
+              "python3 evals/text-audit/gen_ledger.py")
+        return 1
+    data = yaml.safe_load(LEDGER.read_text()) or {}
+    ledger = data.get("files", {}) or {}
+
+    files = collect()
+    rows, missing, badclass = [], [], []
+    by_class: dict[str, int] = {c: 0 for c in sorted(CLASSES)}
+
+    for p in files:
+        r = rel(p)
+        size = p.stat().st_size
+        entry = ledger.get(r)
+        if entry is None:
+            missing.append(r)
+            cls = "?"
+        else:
+            cls = entry.get("class", "?")
+            if cls not in CLASSES:
+                badclass.append(f"{r}: class '{cls}' not in {sorted(CLASSES)}")
+            else:
+                by_class[cls] += size
+        rows.append((r, size, cls))
+
+    stale = [r for r in ledger if not (HUB / r).exists()]
+    md = "--markdown" in sys.argv
+    if md:
+        print("| File | Bytes | Class |")
+        print("|---|---:|---|")
+        for r, size, cls in rows:
+            print(f"| `{r}` | {size} | {cls} |")
+        print()
+        for c in sorted(CLASSES):
+            print(f"- **{c}**: {by_class[c]} bytes")
+        print(f"- **total**: {sum(s for _, s, _ in rows)} bytes "
+              f"across {len(rows)} files")
+    else:
+        for r, size, cls in rows:
+            print(f"{size:>8}  {cls:<8} {r}")
+        print("---")
+        for c in sorted(CLASSES):
+            print(f"{c:<8} {by_class[c]} bytes")
+        print(f"{'total':<8} {sum(s for _, s, _ in rows)} bytes "
+              f"across {len(rows)} files")
+
+    if missing:
+        print(f"\nledger coverage gap: {len(missing)} file(s) unclassified:",
+              file=sys.stderr)
+        for r in missing:
+            print(f"  {r}", file=sys.stderr)
+    for e in badclass:
+        print(e, file=sys.stderr)
+    for r in stale:
+        print(f"stale ledger entry (file gone): {r}", file=sys.stderr)
+    return 1 if (missing or badclass or stale) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

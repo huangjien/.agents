@@ -10,9 +10,8 @@ supports a compatible global convention.
 
 - `AGENTS.md`: universal engineering and safety rules.
 - `route.yaml`: Major routing policy.
-- `agents/`: portable role definitions.
 - `skills/`: reusable workflows.
-- `opencode/`: OpenCode-specific Major and subagents.
+- `opencode/subagent/`, `copilot/agents/`: the spawn roles.
 - `bin/`: local verification and maintenance commands.
 
 ## Adapter policy
@@ -23,7 +22,9 @@ supports a compatible global convention.
 
 ## Add a role
 
-1. Add `~/.agents/agents/<name>.md` with YAML frontmatter and a focused role description.
-2. Run `~/.agents/install.sh`.
-3. Run `~/.agents/bin/verify-global-agents`.
-4. Test the role in each client that supports native subagents.
+1. Add the role file to `~/.agents/opencode/subagent/` and
+   `~/.agents/copilot/agents/`, one file per frontmatter dialect.
+2. Register the role in `route.yaml` under `spawn_roles:`.
+3. Run `~/.agents/install.sh`.
+4. Run `~/.agents/bin/verify-global-agents`.
+5. Test the role in each client that supports native subagents.

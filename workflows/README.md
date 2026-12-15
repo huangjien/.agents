@@ -80,8 +80,7 @@ Then call it by `name:` thereafter.
   directly
 - No top-level return wrapped in a function. The runtime wraps the
   body in `async function() { ... }`. So a bare `return` at the end is
-  the right shape (matches the example files in
-  `workflow-authoring/examples/`)
+  the right shape
 
 ## Verifying a workflow without running it
 

@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""Code rules from STYLE.md that ruff cannot express.
+
+  - No boolean flag parameters (a flag reads as two named variants).
+  - Type-suppression escapes: no `as any`, `@ts-ignore`,
+    `@ts-expect-error`, `eslint-disable` for type errors.
+  - TODO comments carry an owner and a date, or they get deleted.
+Docstrings are covered by ruff (pydocstyle, convention pep257).
+
+Exit 1 on any violation.
+"""
+import ast
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _hub import root_arg  # noqa: E402
+
+SKIP_DIR_PARTS = {".git", ".archive", ".deleted-skills-2026-09-12",
+                   ".ruff_cache", ".zcode", ".omo", ".orca-skill-digests",
+                   "__pycache__", "node_modules"}
+CODE_EXT = {".py", ".js", ".mjs", ".ts", ".tsx"}
+
+SUPPRESSIONS = [
+    ("as any", re.compile(r"\bas\s+any\b")),
+    ("as unknown", re.compile(r"\bas\s+unknown\b")),
+    ("@ts-ignore", re.compile(r"@ts-ignore")),
+    ("@ts-expect-error", re.compile(r"@ts-expect-error")),
+    ("eslint-disable", re.compile(r"eslint-disable(?!-next-line\s+no-)")),
+]
+
+# Hub-owned code only. skills/ is upstream-synced vendor code; its own
+# style is not the hub's to enforce.
+OWNED_PREFIXES = ("bin/", "evals/", "workflows/")
+# The self-test writes fixtures that violate the rules on purpose.
+SKIP_FILES = ("evals/self-test/test_checks.py",)
+
+
+def in_scope(rel: Path) -> bool:
+    r = rel.as_posix()
+    return r.startswith(OWNED_PREFIXES)
+
+
+TODO = re.compile(r"#\s*(TODO|FIXME)\b(?P<rest>.*)$")
+TODO_META = re.compile(r"\b(owner|@[\w.-]+)\b.*\b(20\d\d-\d\d-\d\d|\d{4}-\d{2}-\d{2})\b")
+
+
+def files(hub: Path) -> list[Path]:
+    """The hub-owned code files under hub."""
+    out = []
+    for p in hub.rglob("*"):
+        if not p.is_file() or p.suffix not in CODE_EXT:
+            continue
+        rel = p.relative_to(hub)
+        if any(part in SKIP_DIR_PARTS for part in rel.parts):
+            continue
+        if not in_scope(rel):
+            continue
+        if rel.as_posix() in SKIP_FILES:
+            continue
+        out.append(p)
+    return sorted(out)
+
+
+def check_python(path: Path, rel: str) -> list[str]:
+    problems: list[str] = []
+    text = path.read_text(errors="ignore")
+    lines = text.splitlines()
+    try:
+        tree = ast.parse(text)
+    except SyntaxError as e:
+        return [f"{rel}: syntax error: {e}"]
+
+    for node in ast.walk(tree):
+        if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        if node.name.startswith("_") and not node.name.startswith("__"):
+            continue
+        flags = [a.arg for a in node.args.args + node.args.kwonlyargs
+                 if a.annotation is None and isinstance(a.annotation, str)]
+        for a in list(node.args.args) + list(node.args.kwonlyargs):
+            ann = ast.unparse(a.annotation) if a.annotation else ""
+            if ann.strip().lower() in ("bool", "boolean"):
+                problems.append(
+                    f"{rel}:{node.lineno}: function '{node.name}' has boolean "
+                    f"flag parameter '{a.arg}' — use two named variants")
+
+    for i, line in enumerate(lines, 1):
+        m = TODO.search(line)
+        if m and not TODO_META.search(m.group("rest") or ""):
+            problems.append(f"{rel}:{i}: TODO without owner and date: "
+                            f"{line.strip()[:60]}")
+    return problems
+
+
+def check_text(path: Path, rel: str) -> list[str]:
+    problems = []
+    text = path.read_text(errors="ignore")
+    for i, line in enumerate(text.splitlines(), 1):
+        for name, pat in SUPPRESSIONS:
+            if pat.search(line):
+                problems.append(f"{rel}:{i}: type suppression '{name}' — "
+                                "fix the types, not the suppression")
+    return problems
+
+def main() -> int:
+    """Check the hub root and report the violations."""
+    hub = root_arg()
+    problems: list[str] = []
+    for p in files(hub):
+        rel = str(p.relative_to(hub))
+        if p.suffix == ".py":
+            problems += check_python(p, rel)
+        problems += check_text(p, rel)
+    if problems:
+        print(f"code-rules: {len(problems)} violation(s)")
+        for p in problems:
+            print(f"  {p}")
+        return 1
+    print("code-rules: OK")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

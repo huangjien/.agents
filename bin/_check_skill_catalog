@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Keep the always-on skill catalog small and unambiguous.
+
+A client's skill catalog puts every `name:` and `description:` into the
+system prompt. That makes each description always-on context, paid on
+every turn, whether or not the skill is ever used.
+
+This check enforces three properties of that catalog:
+
+  1. Every skill has a non-empty description.
+  2. No two descriptions are near-duplicates. Two skills that read the
+     same cannot be told apart at routing time, and both cost context.
+  3. No description exceeds a byte cap. A description longer than the
+     cap is a body that leaked into the index.
+
+Hub-owned skills are held to the byte cap. Skills synced from an
+upstream repository are exempt: their description is upstream's, and
+editing it here would be overwritten by the next sync. The upstream
+skills are reported so their cost stays visible.
+
+Usage: bin/_check_skill_catalog [--root <dir>]
+Exit 1 on any violation.
+"""
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _hub import root_arg  # noqa: E402
+
+MAX_DESCRIPTION_BYTES = 400
+DUPLICATE_THRESHOLD = 0.85
+
+
+def frontmatter(text: str) -> dict:
+    """Parse a YAML frontmatter block."""
+    if not text.startswith("---"):
+        return {}
+    return yaml.safe_load(text.split("---", 2)[1]) or {}
+
+
+def normalize(text: str) -> set[str]:
+    """Lowercase word set used for the duplicate comparison."""
+    return set(re.findall(r"[a-z0-9]+", text.lower()))
+
+
+def similarity(a: set[str], b: set[str]) -> float:
+    """Jaccard similarity of two word sets."""
+    if not a or not b:
+        return 0.0
+    return len(a & b) / len(a | b)
+
+
+def check(hub: Path) -> tuple[list[str], list[tuple[str, int]]]:
+    """Return (violations, upstream skills with their description size)."""
+    problems: list[str] = []
+    upstream: list[tuple[str, int]] = []
+    entries: list[tuple[str, str]] = []
+    for path in sorted((hub / "skills").glob("*/SKILL.md")):
+        if path.parent.is_symlink():
+            continue  # alias, not a catalog entry
+        name = path.parent.name
+        meta = frontmatter(path.read_text())
+        desc = (meta.get("description") or "").strip()
+        if not desc:
+            problems.append(f"skills/{name}: missing or empty description")
+            continue
+        size = len(desc.encode())
+        if (meta.get("metadata") or {}).get("source"):
+            upstream.append((name, size))
+        elif size > MAX_DESCRIPTION_BYTES:
+            problems.append(
+                f"skills/{name}: description is {size} bytes "
+                f"(cap {MAX_DESCRIPTION_BYTES}) — move the detail into "
+                f"the body")
+        entries.append((name, desc))
+
+    for i, (name_a, desc_a) in enumerate(entries):
+        set_a = normalize(desc_a)
+        for name_b, desc_b in entries[i + 1:]:
+            score = similarity(set_a, normalize(desc_b))
+            if score >= DUPLICATE_THRESHOLD:
+                problems.append(
+                    f"skills/{name_a} and skills/{name_b}: descriptions are "
+                    f"{score:.0%} similar — merge them or differentiate the "
+                    f"trigger wording")
+    return problems, upstream
+
+
+def main() -> int:
+    """Check the hub root and report the violations."""
+    problems, upstream = check(root_arg())
+    if upstream:
+        over = sum(1 for _, s in upstream if s > MAX_DESCRIPTION_BYTES)
+        print(f"skill-catalog: {len(upstream)} upstream-synced skills "
+              f"({over} over the {MAX_DESCRIPTION_BYTES}-byte cap, exempt)")
+    if problems:
+        print(f"skill-catalog: {len(problems)} violation(s)")
+        for p in problems:
+            print(f"  {p}")
+        return 1
+    print(f"skill-catalog: OK ({len(upstream)} upstream, "
+          f"catalog checked)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,54 @@
+# ruff configuration — the enforceable half of STYLE.md.
+#
+# STYLE.md prose that a linter can check lives here instead, so the
+# rule is enforced by CI rather than by re-reading prose. The doc
+# keeps only the judgment calls ruff cannot express.
+#
+# Run: ruff check . && ruff format --check .
+
+line-length = 100
+target-version = "py312"
+# Vendor code (skills/) is upstream-synced; its style is not the hub's.
+exclude = ["skills", ".archive", ".deleted-skills-2026-09-12", ".zcode"]
+
+[lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "I",    # import sorting (stdlib -> third-party -> local)
+    "B",    # bugbear: bare except, mutable defaults
+    "C4",   # comprehensions
+    "UP",   # pyupgrade
+    "SIM",  # simplify
+    "RET",  # return simplification (guard clauses)
+    "PL",   # pylint subset
+    "D",    # pydocstyle
+    "RUF",  # ruff-specific
+]
+ignore = [
+    "D203",  # blank line before class docstring (conflicts with D211)
+    "D213",  # multi-line summary on second line
+    "E501",  # line length handled by the formatter, not the linter
+    "PLR0913",  # too many arguments: cap enforced by bin/_check_size_caps
+    "PLR2004",  # magic value comparison: judgment, not always a defect
+    "D401",  # imperative mood: too noisy for prose helpers
+]
+
+[lint.per-file-ignores]
+"bin/_audit_text_inventory" = ["D"]
+"bin/_check_model_separation" = ["D"]
+"bin/_check_route_yaml" = ["D"]
+"bin/_check_skill_names" = ["D"]
+"bin/_check_secrets" = ["D"]
+"bin/_check_size_caps" = ["D"]
+"evals/text-audit/gen_ledger.py" = ["D"]
+
+[lint.pydocstyle]
+convention = "pep257"
+
+[lint.flake8-tidy-imports]
+ban-relative-imports = "parents"
+
+[format]
+docstring-code-format = true

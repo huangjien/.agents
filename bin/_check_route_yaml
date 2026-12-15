@@ -1,10 +1,20 @@
 #!/usr/bin/env python3
-"""Schema check for ~/.agents/route.yaml (skills-first v2). Exit 1 on any violation."""
+"""Schema check for ~/.agents/route.yaml (skills-first v2). Exit 1 on any violation.
+
+A route names the skill it dispatches to. That skill must exist on
+disk, unless the installed catalog is a deliberate subset: a client
+may install only the skills it needs. The catalog the hub ships is
+the full set, so a missing skill normally means a broken install.
+Set ROUTE_SKILLS_REQUIRED=0 to check the schema without requiring the
+dispatch skills to be installed.
+"""
+import os
 import sys
 from pathlib import Path
 import yaml
 
 HUB = Path.home() / ".agents"
+REQUIRE_SKILLS = os.environ.get("ROUTE_SKILLS_REQUIRED", "1") != "0"
 route = yaml.safe_load((HUB / "route.yaml").read_text())
 roles = {a["id"] for a in route.get("spawn_roles", [])}
 errors = []
@@ -23,7 +33,7 @@ for r in route.get("routes", []):
     skill = d.get("skill")
     if not skill:
         errors.append(f"route {tag}: dispatch.skill missing")
-    elif not (HUB / "skills" / skill / "SKILL.md").is_file():
+    elif REQUIRE_SKILLS and not (HUB / "skills" / skill / "SKILL.md").is_file():
         errors.append(f"route {tag}: skill '{skill}' has no SKILL.md on disk")
     spawn = d.get("spawn")
     if spawn and spawn not in roles:
@@ -38,7 +48,7 @@ fd = route.get("fallback", {}).get("dispatch", {})
 fskill = fd.get("skill")
 if not fskill:
     errors.append("fallback: dispatch.skill missing")
-elif not (HUB / "skills" / fskill / "SKILL.md").is_file():
+elif REQUIRE_SKILLS and not (HUB / "skills" / fskill / "SKILL.md").is_file():
     errors.append(f"fallback: skill '{fskill}' has no SKILL.md on disk")
 fspawn = fd.get("spawn")
 if fspawn and fspawn not in roles:

@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# commit-msg hook — enforce STYLE.md "Commits" section.
+#
+#   subject: imperative mood, <= 50 chars, no trailing period
+#   body:    wrapped at 72 chars (when present)
+#
+# Usage: .githooks/commit-msg <path-to-message-file>
+# Exit 1 on violation (blocks the commit).
+set -uo pipefail
+
+msg_file="${1:?usage: commit-msg <file>}"
+[ -f "$msg_file" ] || exit 0
+
+subject="$(head -1 "$msg_file")"
+
+status=0
+
+# 1. Length cap: 50 chars.
+if [ "${#subject}" -gt 50 ]; then
+  echo "commit-msg: subject is ${#subject} chars (cap 50): $subject" >&2
+  status=1
+fi
+
+# 2. No trailing period.
+case "$subject" in
+  *.) echo "commit-msg: subject must not end with a period: $subject" >&2
+      status=1 ;;
+esac
+
+# 3. Imperative mood: reject past-tense and gerund openings. The bare
+#    imperative verbs (Add, Fix, Update) are correct and must pass.
+case "$subject" in
+  [Aa]dded*|[Bb]ugfix*|[Bb]ugfixing*|[Cc]hanged*|[Cc]hanging*|\
+  [Dd]eleted*|[Dd]eleting*|[Ff]ixed*|[Ff]ixing*|[Ii]mplemented*|\
+  [Ii]mplementing*|[Rr]emoved*|[Rr]emoving*|[Uu]pdated*|[Uu]pdating*|\
+  [Ii]mproved*|[Ii]mproving*|[Rr]efactored*|[Rr]efactoring*)
+    echo "commit-msg: subject must be imperative, not past tense: $subject" >&2
+    status=1 ;;
+esac
+
+# 4. Body wrapped at 72 chars.
+awk 'NR > 1 && length($0) > 72 { print "commit-msg: body line " NR " is " length($0) " chars (cap 72)" > "/dev/stderr"; found = 1 } END { exit found ? 1 : 0 }' "$msg_file" || status=1
+
+exit $status
