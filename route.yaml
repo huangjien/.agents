@@ -7,8 +7,7 @@
 # (fresh-context verification, broad fan-out search).               ==
 #                                                                    ==
 # Read by:                                                           ==
-#   - OpenCode Major agent (~/.agents/opencode/agent/major.md)       ==
-#   - pi / Codex / Gemini / Copilot via ~/AGENTS.md reference        ==
+#   - pi / Codex / Gemini / Copilot via ~/AGENTS.md reference         ==
 #                                                                    ==
 # Edit this file to add routes, change skills, or tune triggers.    ==
 # Do NOT retune triggers casually — evals/routing guards them.      ==
@@ -178,6 +177,20 @@ routes:
       skill: doc-templates
     priority: 82              # above implementation: "update the README" is
                               # documentation, not a generic code change
+
+  - intent: obsidian_vault
+    description: Work on the Obsidian vault — notes cleanup, formatting, sync
+    triggers:
+      keywords: [obsidian, vault, 笔记, wikilink]
+      phrases:
+        - clean up my notes
+        - format my notes
+        - sync my vault
+        - 整理笔记
+        - 修笔记格式
+    dispatch:
+      skill: obsidian-vault
+    priority: 65
 
   - intent: investigation
     description: Research, explain, understand, look into

@@ -32,12 +32,12 @@ check_link() {
 
 check_file "hub rules" "${agents_dir}/AGENTS.md"
 check_file "routing" "${agents_dir}/route.yaml"
-check_file "spawn researcher" "${agents_dir}/opencode/subagent/researcher.md"
-check_file "spawn reviewer" "${agents_dir}/opencode/subagent/reviewer.md"
+check_file "spawn researcher" "${agents_dir}/copilot/agents/researcher.agent.md"
+check_file "spawn reviewer" "${agents_dir}/copilot/agents/reviewer.agent.md"
 check_link "home AGENTS" "${HOME}/AGENTS.md"
-check_link "OpenCode Major" "${HOME}/.config/opencode/agent/major.md"
-check_link "OpenCode researcher" "${HOME}/.config/opencode/agents/researcher.md"
-check_link "OpenCode reviewer" "${HOME}/.config/opencode/agents/reviewer.md"
+check_file "Copilot major" "${HOME}/.copilot/agents/major.agent.md"
+check_link "Copilot researcher" "${HOME}/.copilot/agents/researcher.agent.md"
+check_link "Copilot reviewer" "${HOME}/.copilot/agents/reviewer.agent.md"
 
 # Every route dispatch.skill target must exist on disk
 skill_fail=0

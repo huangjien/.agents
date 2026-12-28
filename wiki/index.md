@@ -35,3 +35,5 @@ retirements, refactors) referenced by later PATs.
 | PAT-20261026-channel-profile-grammar-block | Video-factory narrative grammar extends via channel-profile prompt block pairs (draft+review), scoped judging, zero code — never the global prompt or storyboard gen | promoted | — | tooling |
 | PAT-20261205-adaptation-fidelity-gate | Literary adaptations: beat-by-beat source comparison + user verdict BEFORE paid asset production (keyframes/takes/voice); flat rewrites discovered post-generation cost 125s H3 + full rework (毛大福). Consistent adaptations state 一致 and skip the table. | candidate | novel-harness |
 | PAT-20261212-duplicate-uploader-before-grep | Before installing an uploader or declaring a platform manual-only, grep scripts/ for an existing one — B 站投稿 was already `scripts/bilibili-upload.py`（bare 项目名，人文历史=228，cookie 30 天）；installed duplicate biliup-rs first | candidate | novel-harness |
+
+| PAT-20261219-narrative-performance-future-only | Future narrative performance rules; preserve approved work and source dialogue | promoted | — | video editorial policy |

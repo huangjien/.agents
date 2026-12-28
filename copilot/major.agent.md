@@ -32,7 +32,7 @@ All routing knowledge lives at:
 - **`~/.agents/route.yaml`** — routing table; load this for any dispatch
   decision. Each route's `dispatch.skill` names the skill to load.
 - **`~/.agents/skills/<name>/SKILL.md`** — the dispatch targets
-- **`~/.agents/opencode/subagent/<name>.md`** — the spawn role files
+- **`~/.agents/copilot/agents/<name>.agent.md`** — the spawn role files
 - **`~/.agents/workflows/<name>.js`** — executable multi-agent
   workflows (see the directory README)
 </canonical_sources>
@@ -85,7 +85,7 @@ For every non-trivial request:
 Each route names its `dispatch.skill`. Read that skill's `SKILL.md` from
 `~/.agents/skills/<name>/SKILL.md`.
 
-**Spawn roles**: read `~/.agents/opencode/subagent/<role>.md` for the role
+**Spawn roles**: read `~/.agents/copilot/agents/<role>.agent.md` for the role
 definition. The route table names the condition that permits each spawn.
 
 **Workflows**: run `node ~/.agents/workflows/<name>.js`. The directory

@@ -121,7 +121,7 @@ const drop = await agent(
   `Identify every place that still references the retired tool "${tool}". The active code locations are:\n` +
     `  - ${scope}install.sh (sections, variable definitions, comments — keep migration comments as historical meta-notes)\n` +
     `  - ${scope}route.yaml (header comments)\n` +
-    `  - ${scope}AGENTS.md (Part 4 tool table, Part 5 file tree, "OpenCode is the only tool" sentence, Read-by line)\n` +
+    `  - ${scope}AGENTS.md (Part 4 tool table, Part 5 file tree, Read-by line)\n` +
     `  - ${scope}README.md (Tools section, tool tables)\n` +
     `  - ${scope}adapters/README.md (adapter policy)\n` +
     `  - ${scope}bin/verify-global-agents (any check_link/check_file references)\n\n` +

@@ -28,8 +28,8 @@ const ALL_CHECKS = [
       "  - README.md (Tool-specific behavior table)\n" +
       "  - adapters/README.md (Adapter policy)\n" +
       "  - route.yaml (header comment)\n\n" +
-      "Expected tools: OpenCode, Codex, pi, VSCode+Copilot, Gemini.\n" +
-      "Forbidden: Claude (retired 2026-10).\n\n" +
+      "Expected tools: Codex, pi, VSCode+Copilot, Gemini.\n" +
+      "Forbidden: Claude (retired 2026-10), OpenCode (removed 2026-12).\n\n" +
       "Read each file with grep and report any inconsistency. Return JSON array of issues: " +
       '[{id, severity: "high"|"med"|"low", file, line, finding}]. ' +
       "Empty array if clean.",
@@ -82,7 +82,7 @@ const ALL_CHECKS = [
       "Verify all 9 roles mentioned in ~/.agents/AGENTS.md Part 3 (The nine subagents) have corresponding files on disk:\n" +
       "  - Standard 7: architect, coder, debugger, reviewer, researcher, tester, doc-writer\n" +
       "  - Portable 2: laptop-admin, software-maintainer\n\n" +
-      "Files should live in ~/.agents/opencode/subagent/ (for the 7 standard) or ~/.agents/agents/ (for the 2 portable). " +
+      "Files should live in ~/.agents/copilot/agents/ (for the 7 standard) or ~/.agents/agents/ (for the 2 portable). " +
       "Also verify ~/.agents/route.yaml lists all 9 under subagents:.\n\n" +
       "Return JSON array of issues: [{role, severity, file, finding}]. " +
       "Empty if all 9 are present everywhere they should be.",

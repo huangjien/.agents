@@ -1,6 +1,12 @@
 ---
 name: orchestration
-description: "Run work in separate Orca worker agents and collect the results. Use for /orchestration, Orca workers, supervision (monitor, task DAGs, decision gates), splitting or fanning out changes across agents or worktrees, or work that needs a different agent (for example 'have Codex review this'). Dispatched workers: act on a prompt carrying Task and Dispatch IDs."
+description: >-
+  Run work in separate Orca worker agents and collect results. Use for
+  /orchestration, Orca workers or supervision (monitor, task DAGs, ask/reply,
+  decision gates), splitting or fanning out changes across agents or worktrees,
+  work needing a different agent ("have Codex review this") or its own Orca
+  workspace, or a dispatched worker prompt (Task and Dispatch IDs).
+  Handoff-only asks go to `orca-cli`.
 ---
 
 # Orca Orchestration
@@ -27,11 +33,11 @@ running anything; do not create a shell variable or run `ORCA` literally. This w
 same way in POSIX shells, PowerShell, and cmd.exe.
 
 If the selected executable cannot run, report its exact error and stop. Do not fall through
-to another executable, which could silently target a different Orca build. Exception: on
-Windows, when `ORCA_CLI_COMMAND` or `ORCA_TERMINAL_HANDLE` is set (Orca supplied the
-executable), a sandboxed shell that reports it as not recognized or access denied before
-Orca itself runs cannot read Orca's install. Re-run that command, and later Orca commands,
-with escalated permissions before giving up.
+to another executable, which could silently target a different Orca build. Exception: when
+`ORCA_CLI_COMMAND` or `ORCA_TERMINAL_HANDLE` is set (Orca supplied the executable), a
+sandboxed shell that reports it as not found (`No such file or directory`, exit 127), not
+recognized or access denied before Orca itself runs cannot read Orca's install. Re-run that
+command, and later Orca commands, with escalated permissions before giving up.
 
 ## Load the version-matched guide before running Orca commands
 

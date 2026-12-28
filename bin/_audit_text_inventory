@@ -29,7 +29,7 @@ LEDGER = HUB / "evals" / "text-audit" / "ledger.yaml"
 CLASSES = {"code", "enforce", "judgment", "human", "vendor"}
 
 ROOT_FILES = ["AGENTS.md", "README.md", "STYLE.md", "route.yaml"]
-DOC_DIRS = ["copilot", "opencode", "adapters", "mcp", "wiki", "memory"]
+DOC_DIRS = ["copilot", "adapters", "mcp", "wiki", "memory"]
 SKIP_DIR_PARTS = {".git", ".archive", ".deleted-skills-2026-09-12",
                    ".ruff_cache", ".zcode", ".omo", ".orca-skill-digests",
                    "__pycache__", "node_modules", ".github"}

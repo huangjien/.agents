@@ -168,6 +168,26 @@ reference the step needs.
 
 ---
 
+### Working Principles
+
+Fourteen judgment principles for every task. They complement the numbered
+rules above — e.g., Rule 13 and Rule 2 — and replace none of them.
+
+- Understand the underlying objective before acting.
+- Separate requirements from proposed solutions.
+- Investigate existing behavior and historical constraints.
+- Question assumptions and reason from first principles.
+- Explore ambitious improvements without sacrificing correctness.
+- Prefer simpler designs and eliminate unnecessary work.
+- Fix root causes and add regression coverage.
+- Be empirical. Measure, reproduce, and verify.
+- Seek counterexamples and test implicit invariants.
+- Prefer executable checks over speculative reviews.
+- Encode recurring lessons in architecture, types, lint, and tests.
+- Work autonomously within authorized boundaries.
+- Define completion through observable acceptance criteria.
+- Provide evidence for claims and disclose uncertainty.
+
 ## Output Style
 
 ### Output shape: ADHD-friendly — always on
@@ -328,13 +348,9 @@ Several reviewers agreeing on a wrong answer is not verification. The
 session that wrote the code.
 
 The per-surface pins live in the role files and tool settings, not here.
-`bin/_check_model_separation` enforces the separation across pi,
-OpenCode, and Copilot.
-
-OpenCode and Copilot need separate role files. Their frontmatter
-dialects differ: OpenCode wants `tools` as an object plus `permission`,
-Copilot wants `tools` as an array. One shared file fails to load on one
-of them.
+`bin/_check_model_separation` enforces the separation across pi and
+Copilot. Copilot role files want `tools` as an array; one shared file
+can fail to load there.
 
 ## Major's job
 
@@ -375,8 +391,8 @@ of them.
 
 Every tool reads the same three things: this file, `route.yaml`, and the
 skill catalog. The per-tool wiring lives in `adapters/` and in
-`install.sh`; the tool-specific role files live in `copilot/` and
-`opencode/`. Read those sources instead of a table here.
+`install.sh`; the tool-specific role files live in `copilot/`. Read
+those sources instead of a table here.
 
 Skills-first unifies the tools because skill loading is identical
 everywhere: read a `SKILL.md` by path. Spawning stays tool-specific, and
@@ -395,11 +411,10 @@ The layout is discoverable from the filesystem. `ls ~/.agents` answers
   `wiki/patterns/PAT-20260906-skill-name-dir-mismatch.md`. If it should
   be a dispatch target, add a route in `route.yaml` with
   `dispatch.skill: <name>`.
-- **Add a spawn role** (rare): write two files, one per dialect, copying
-  the frontmatter shape of the existing role files in
-  `opencode/subagent/` and `copilot/agents/`. Register the role under
-  `spawn_roles:` in `route.yaml`, then re-run `install.sh` to create the
-  `~/.copilot/agents/` symlink.
+- **Add a spawn role** (rare): write the role file copying the
+  frontmatter shape of the existing role files in `copilot/agents/`.
+  Register the role under `spawn_roles:` in `route.yaml`, then re-run
+  `install.sh` to create the `~/.copilot/agents/` symlink.
 - **Set a role's model**: a verification role must differ from the
   authoring model. `bin/_check_model_separation` enforces this.
 - **Change routing**: edit `route.yaml`. No code changes required.
@@ -422,5 +437,5 @@ Run `bin/update-skills` after editing a synced skill to refresh
 ```
 
 Idempotent, safe to re-run after edits. Reload your tool (pi: `/reload`,
-Copilot: restart, OpenCode: `/reload`) after editing this file so the
-change reaches the live session.
+Copilot: restart) after editing this file so the change reaches the live
+session.

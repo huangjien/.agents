@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ================================================================== ==
-# install.sh — Install the agents hub (skills-first) across OpenCode/VSCode
+# install.sh — Install the agents hub (skills-first) across pi/VSCode
 # Idempotent: safe to re-run after editing files in ~/.agents/
 # ================================================================== ==
 
@@ -8,7 +8,6 @@ set -euo pipefail
 
 AGENTS_DIR="${HOME}/.agents"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-OPENCODE_DIR="${HOME}/.config/opencode"
 VSCODE_DIR="${HOME}/.vscode"
 
 # Colors
@@ -73,47 +72,11 @@ if [[ ! -d "$AGENTS_DIR" ]]; then
   fi
 fi
 
-# ----- 1. OpenCode integration ----------------------------------- --
-
-log "=== OpenCode integration ==="
-mkdirp "${OPENCODE_DIR}/agent"
-mkdirp "${OPENCODE_DIR}/agents"
-
-# Major agent
-link "${AGENTS_DIR}/opencode/agent/major.md" "${OPENCODE_DIR}/agent/major.md"
-
-# Spawn roles (the only subagents — skills carry the knowledge).
-# OpenCode scans agent/ and agents/, NOT subagent/ — roles linked
-# into subagent/ were silently invisible to the Task tool.
-for sub in researcher reviewer; do
-  src="${AGENTS_DIR}/opencode/subagent/${sub}.md"
-  if [[ ! -f "$src" ]]; then
-    warn "missing spawn role file: ${src} — skipping"
-    continue
-  fi
-  link "$src" "${OPENCODE_DIR}/agents/${sub}.md"
-done
-
-# Prune broken agent symlinks (roles retired in the skills-first redesign)
-for dst in "${OPENCODE_DIR}/agents/"*.md "${OPENCODE_DIR}/agent/"*.md; do
-  [[ -L "$dst" && ! -e "$dst" ]] && { rm "$dst"; warn "pruned broken symlink: ${dst}"; }
-done
-
-# Remove the old subagent/ dir — OpenCode never scanned it.
-if [[ -d "${OPENCODE_DIR}/subagent" ]]; then
-  rm -f "${OPENCODE_DIR}/subagent/"*.md
-  rmdir "${OPENCODE_DIR}/subagent" 2>/dev/null \
-    && info "removed stale ${OPENCODE_DIR}/subagent (never scanned by OpenCode)"
-fi
-
-info "OpenCode: $(ls "${OPENCODE_DIR}/agent/" 2>/dev/null | wc -l | tr -d ' ') agents, $(ls "${OPENCODE_DIR}/agents/" 2>/dev/null | wc -l | tr -d ' ') spawn roles"
-info "Switch to Major via /agents → 'major', or set as default in opencode.json"
+# ----- 1. Copilot integration ------------------------------------- --
 
 # VS Code Copilot discovery layer: each spawn role file in
 # copilot/agents/ becomes a symlink at ~/.copilot/agents/<name>.agent.md
-# so VS Code Copilot's chat dropdown shows it. Copilot and OpenCode
-# disagree on frontmatter dialect (tools array vs object, model names
-# vs provider/model-id), so each surface needs its own file.
+# so VS Code Copilot's chat dropdown shows it.
 log "=== Copilot agent discovery layer ==="
 mkdirp "${HOME}/.copilot/agents"
 for src in "${AGENTS_DIR}"/copilot/agents/*.agent.md; do
@@ -141,7 +104,7 @@ else
   info "major.agent.md present (left untouched; template: ${AGENTS_DIR}/copilot/major.agent.md)"
 fi
 
-# ----- 2. VSCode + Copilot integration --------------------------- --
+# ----- 2. VSCode integration -------------------------------------- --
 
 log "=== VSCode + Copilot integration ==="
 
@@ -164,14 +127,12 @@ echo
 info "Agents hub installed (skills-first):"
 echo "  ~/.agents/                          ← source of truth"
 echo "  ~/.agents/skills/                   ← dispatch layer (route.yaml → dispatch.skill)"
-echo "  ~/.config/opencode/agent/major.md   ← OpenCode entry point"
-echo "  ~/.config/opencode/agents/*.md     ← 2 spawn roles (researcher, reviewer)"
 echo "  ~/.copilot/agents/*.agent.md         ← VS Code Copilot (major + 2 spawn-role symlinks)"
 echo "  ~/AGENTS.md                         ← pi / Codex / Gemini / Copilot (auto-discovered)"
 echo "  ~/.agents/mcp/*.md                  ← Shared tool-specific instructions (e.g. codebase-memory)"
 echo
 info "Edit routing rules: ~/.agents/route.yaml"
-info "Edit agent behavior: ~/.agents/opencode/agent/major.md"
+info "Edit agent behavior: ~/.agents/copilot/agents/"
 info "Full docs: ~/.agents/README.md"
 info "Verify integrations: ~/.agents/bin/verify-global-agents"
 echo

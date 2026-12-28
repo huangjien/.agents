@@ -21,9 +21,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _hub import root_arg  # noqa: E402
 
-SKIP_DIR_PARTS = {".git", ".archive", ".deleted-skills-2026-09-12",
-                   ".ruff_cache", ".zcode", ".omo", ".orca-skill-digests",
-                   "__pycache__", "node_modules"}
+SKIP_DIR_PARTS = {".git", ".archive", ".ruff_cache", ".zcode", ".omo",
+                  ".orca-skill-digests", ".orca-skill-backups",
+                  "__pycache__", "node_modules"}
+# Quarantine dirs made by evals/text-audit/apply_prune_rule.py; the date
+# in the name changes with every prune.
+SKIP_DIR_PREFIXES = (".deleted-skills-",)
+
 # Upstream-synced skills keep their own wording. The wiki records
 # history: it names files from other projects and from past states of
 # this one. Those references are not broken pointers.
@@ -40,7 +44,8 @@ def candidates(hub: Path) -> list[Path]:
     out = []
     for p in hub.rglob("*.md"):
         rel = p.relative_to(hub)
-        if any(part in SKIP_DIR_PARTS for part in rel.parts):
+        if any(part in SKIP_DIR_PARTS or part.startswith(SKIP_DIR_PREFIXES)
+               for part in rel.parts):
             continue
         if rel.as_posix().startswith(SKIP_PREFIXES):
             continue

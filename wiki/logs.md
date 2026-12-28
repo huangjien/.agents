@@ -179,3 +179,9 @@ Append-only, one entry per maintenance action (newest last).
   1607/1607 green). Pattern: narrative grammar belongs in profile
   blocks, judge criteria scoped there too (regeneration-coupled cost),
   storyboard gen untouched because article.md is the source of truth.
+
+- 2026-12-19: Recorded PAT-20261219-narrative-performance-future-only from explicit user policy and local source review. Proposed one video-skill update plus supporting live prompt edits; no old project revisions.
+
+- 2026-12-19: Promoted PAT-20261219-narrative-performance-future-only on explicit user mandate. Recorded diff before applying one video-skill update; updated 9 loaded prompts and 3 draft envelopes plus structural report. Build, 212 tests and 9 offline cases passed; all 1,677 project files unchanged. Future listening validation pending.
+
+- 2026-12-19: User approved the actual new-prompt audio sample and confirmed future videos follow the new rules; completed work stays unchanged. Recorded acceptance receipt and updated one video policy bullet after logging its diff; no prompt bodies, existing audio or projects changed.

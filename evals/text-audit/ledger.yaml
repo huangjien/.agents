@@ -38,15 +38,6 @@ files:
   memory/flutter-riverpod-autoDispose-timer-test-leak.md:
     class: judgment
     note: project memory, read on demand
-  opencode/agent/major.md:
-    class: judgment
-    note: role definition, loaded on demand
-  opencode/subagent/researcher.md:
-    class: judgment
-    note: role definition, loaded on demand
-  opencode/subagent/reviewer.md:
-    class: judgment
-    note: role definition, loaded on demand
   route.yaml:
     class: code
     note: the routing table itself
@@ -104,6 +95,9 @@ files:
   skills/code-review/agents/openai.yaml:
     class: judgment
     note: skill playbook, loaded on demand
+  skills/defuddle/SKILL.md:
+    class: vendor
+    note: upstream obsidianmd/obsidian-skills
   skills/deploy-to-vercel/SKILL.md:
     class: judgment
     note: skill playbook, loaded on demand
@@ -162,6 +156,21 @@ files:
     class: judgment
     note: skill playbook, loaded on demand
   skills/mcp-builder/SKILL.md:
+    class: judgment
+    note: skill playbook, loaded on demand
+  skills/obsidian-markdown/SKILL.md:
+    class: vendor
+    note: upstream obsidianmd/obsidian-skills
+  skills/obsidian-markdown/references/CALLOUTS.md:
+    class: vendor
+    note: upstream obsidianmd/obsidian-skills
+  skills/obsidian-markdown/references/EMBEDS.md:
+    class: vendor
+    note: upstream obsidianmd/obsidian-skills
+  skills/obsidian-markdown/references/PROPERTIES.md:
+    class: vendor
+    note: upstream obsidianmd/obsidian-skills
+  skills/obsidian-vault/SKILL.md:
     class: judgment
     note: skill playbook, loaded on demand
   skills/orca-cli/SKILL.md:
@@ -783,6 +792,9 @@ files:
     class: judgment
     note: failure pattern, read on demand
   wiki/patterns/PAT-20261212-duplicate-uploader-before-grep.md:
+    class: judgment
+    note: failure pattern, read on demand
+  wiki/patterns/PAT-20261219-narrative-performance-future-only.md:
     class: judgment
     note: failure pattern, read on demand
   wiki/patterns/_TEMPLATE.md:

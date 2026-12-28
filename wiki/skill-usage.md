@@ -114,3 +114,32 @@ rows and overlapping scope become cull or merge candidates.
 | 2026-12-12 | video, skill-wiki | pi | B 站自动投稿修复：PAT-20261212-duplicate-uploader-before-grep 记录（SKILL/CLI 文本误导源已修） |
 //
 | 2026-12-13 | video | omp | 李世民 film: review warns → overlay adaptive-ink + viewport-canvas fix (scripts/pillow-text-overlay.py), restored zh picture set from en copies, 4-version delivery + publish |
+| 2026-12-15 | laptop-admin | omp (cf install + Cloudflare deploy path) |
+| 2026-12-18 | diagnose | Codex | ai-video-factory: reproduced fast-check 5 missing default export; migrated test imports to namespace imports |
+| 2026-12-18 | video, fiction-adaptation | Codex | 长须国：卷十四底本核对、18镜中文脚本与原文对照HTML，待脚本审批 |
+| 2026-12-18 | video | Codex | 长须国脚本通过后定妆：9组三向参考、12条中英候选试声及离线人物审批页；人物闸门待审 |
+| 2026-12-18 | video | Codex | 长须国人物通过后生成首帧10/18；Minimax冷却后仍Token Plan 429、Cloudflare402，已保存进度页与恢复位置 |
+| 2026-12-19 | video, fiction-adaptation | Codex | 长须国首帧获批后中文粗剪：六声部、18镜、两处揭晓字幕分段对齐；3分16秒审片页，QA零问题，待人工审听 |
+| 2026-12-19 | video, fiction-adaptation | Codex | 长须国粗剪获批后精剪：H3补14/18镜揭晓插画、二胡衬底、四秒收尾，3分20秒；边界相邻帧与QA、浏览器通过，待精剪验收 |
+| 2026-12-19 | video | Codex | 长须国精剪v2：复现并修复1/15360与1/90000片段拼接导致末镜视频轨缩短；统一6001帧30fps重编码，配乐再低4dB，连续播放至ended及197秒实际视频帧验证通过 |
+| 2026-12-19 | video, fiction-adaptation, orca-cli | Codex | 长须国中文v2获批后英文/Shorts：完成18镜英文源与9张原生竖图，MiniMax窗口0%阻塞TTS和余图；建立额度预检与Orca现有工作区条件续作，预计10:01UTC恢复，未称衍生成片已完成 |
+| 2026-12-19 | karpathy-engineer | Codex | Rename credits and test missing-session refresh |
+| 2026-12-19 | diagnose | Codex | Reproduce early credits login close and test confirmation timeout |
+| 2026-12-19 | diagnose | Codex | Verify BigModel Coding Plan quotas against browser and replace 404 probes |
+| 2026-12-19 | karpathy-engineer | Codex | Verify Gemini monthly totals against AI Studio in credits |
+| 2026-12-19 | karpathy-engineer | Codex | Verify Gemini prepaid balance in embedded Payments panel |
+| 2026-12-19 | karpathy-engineer | Codex | Limit Gemini output to balance and monthly spend |
+| 2026-12-19 | diagnose | Codex | Verify OpenAI 401 reason without logging credentials |
+| 2026-12-19 | karpathy-engineer, openai-docs | Codex | Verify OpenAI balance and organization spend in Chrome and check Costs API |
+| 2026-12-19 | video | pi | Draft 说书人传统 on DeepSeek V4.1 Flash (LL_CONFIG override, MiniMax judge) |
+| 2026-12-19 | video, skill-wiki | Codex | 将说书技巧编入未来视频规则与实际 prompts；保留既有项目，离线验证通过，后续新片试听待验证 |
+| 2026-12-19 | video | Codex | 制作21秒原有/新规则停顿对照，复用同批干声且不改既有项目，含43秒连听版；试听结论待用户反馈 |
+| 2026-12-19 | video | Codex | 同底本分别用Git旧版和工作区新版draft prompts起草，MiniMax-M3各修订一次后独立TTS合成23.5/22.5秒；原项目未改，试听结论待用户反馈 |
+| 2026-12-19 | video, skill-wiki | Codex | 记录新版音频获批与后续默认执行；已完成和已审批内容不回改 |
+| 2026-12-19 | brainstorming | omp | Obsidian vault: privacy scrub from public repo, private sync repo, restructure, templates+plugins |
+| 2026-12-21 | video | omp | 观看数据分析(2026-12-21)+竖横配对 → backlog 清理(drop 7 条 judge 判重+harvest 补缺口)+制作/发布规则写入 SKILL.md 与 lifecycle |
+| 2026-12-26 | skill-creator | omp | ai-video-factory: 新增项目级 skill `sound-design`（去旋律化拟音驱动 Cue Sheet）；落地配方经真实混音器 mixProject 实测，video SKILL.md 加路由指针 |
+| 2026-12-28 | video | omp | 大地靠谁托着 收尾：recordLinks 4 lane 入账＋closed 归档＋v2 完播模型落档＋SKILL 新规（article.md 落盘即给完播率估计） |
+| 2026-12-28 | sound-design, video | omp | 影子项目：BGM 确认＋音效三档方案（cue sheet 交付），用户选 A 维持 whoosh-only；backlog record 裸语法实测（不收 --note/--by，只收 --kind/--defect/--status） |
+| 2026-12-28 | system-design | omp | ai-video-factory: 配额受限下的起草/评估/恢复优先级设计（draft lane 与 make lane 拆分、eval 块、恢复队列） |
+2026-12-28 | laptop-admin | omp | principles added to AGENTS.md Part 1

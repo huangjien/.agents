@@ -12,9 +12,6 @@ adapters, not separate sources of truth.
 ```bash
 # 1. Install symlinks across the supported tools
 ~/.agents/install.sh
-
-# 2. (OpenCode) Switch to Major as your default agent
-#    /agents → select "major"
 ```
 
 For VS Code Copilot setup notes, read
@@ -27,7 +24,7 @@ For VS Code Copilot setup notes, read
 | `AGENTS.md` | Cross-tool standards, read by every tool |
 | `route.yaml` | Routing rules — the single source of truth for who-does-what |
 | `skills/` | The skill library `route.yaml` dispatches to |
-| `opencode/`, `copilot/` | Tool-specific role definitions |
+| `copilot/` | Tool-specific role definitions |
 | `adapters/` | Client integration notes |
 | `bin/` | Verification and maintenance commands |
 | `install.sh` | One-shot installer (idempotent) |
@@ -61,18 +58,15 @@ questions, one-line factoids) it handles directly.
 
 - **Change routing**: edit `route.yaml`. The YAML is read live; no
   reinstall needed.
-- **Tune Major's behavior**: edit `opencode/agent/major.md` (OpenCode) or
-  `copilot/major.agent.md` (Copilot).
+- **Tune Major's behavior**: edit `copilot/major.agent.md` (Copilot).
 - **Tune cross-tool behavior**: edit `AGENTS.md`.
 - **Add a skill**: create `skills/<name>/SKILL.md`. Its frontmatter
   `name:` must match the directory name.
-- **Add a spawn role**: write the role in both dialects under
-  `opencode/subagent/` and `copilot/agents/`, register it in
-  `route.yaml`, then re-run `install.sh`.
+- **Add a spawn role**: write the role under `copilot/agents/`, register
+  it in `route.yaml`, then re-run `install.sh`.
 
 Verification roles must run on a different model family than authoring.
-`bin/_check_model_separation` enforces this across pi, OpenCode, and
-Copilot.
+`bin/_check_model_separation` enforces this across pi and Copilot.
 
 ## Skills
 
@@ -93,8 +87,6 @@ enters always-on context. See `wiki/README.md`.
 
 ```bash
 # Remove symlinks (source files in ~/.agents/ are untouched)
-rm ~/.config/opencode/agent/major.md
-rm ~/.config/opencode/agents/{reviewer,researcher}.md
 rm ~/.copilot/agents/{reviewer,researcher}.agent.md
 rm ~/AGENTS.md
 

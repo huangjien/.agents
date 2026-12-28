@@ -7,8 +7,6 @@ model's blind spots, so agreement between them is not verification.
 Asserts, per surface:
   - pi        reviewer + evidence-auditor pinned to a model whose provider
               differs from the session default provider.
-  - OpenCode  reviewer role pins a provider/model-id that differs from the
-              OpenCode default model's provider.
   - Copilot   reviewer agent's first preferred model differs from the
               researcher's first preferred model.
 
@@ -82,27 +80,6 @@ if pi_settings.is_file():
             )
 else:
     notes.append("pi: no settings.json, skipped")
-
-# --- OpenCode -------------------------------------------------------------
-oc_json = HOME / ".config" / "opencode" / "opencode.json"
-oc_reviewer = HUB / "opencode" / "subagent" / "reviewer.md"
-if oc_json.is_file() and oc_reviewer.is_file():
-    try:
-        cfg = json.loads(oc_json.read_text())
-    except json.JSONDecodeError as e:
-        errors.append(f"opencode.json is not valid JSON: {e}")
-        cfg = {}
-    default_model = cfg.get("model", "")
-    reviewer_model = frontmatter(oc_reviewer).get("model", "")
-    if not reviewer_model or reviewer_model == "inherit":
-        errors.append("opencode: reviewer role does not pin a model")
-    elif default_model and provider_of(reviewer_model) == provider_of(default_model):
-        errors.append(
-            f"opencode: reviewer model {reviewer_model} shares the default "
-            f"provider ({provider_of(default_model)})"
-        )
-else:
-    notes.append("opencode: config or role file missing, skipped")
 
 # --- Copilot --------------------------------------------------------------
 cp_reviewer = HUB / "copilot" / "agents" / "reviewer.agent.md"

@@ -37,7 +37,7 @@ KEEP_THRESHOLD = 2.0
 # root docs. The text-audit inventory (ledger.yaml) names every file
 # and must NOT count: otherwise R3 can never quarantine anything.
 REFERENCE_GLOBS = ["route.yaml", "bin/*", "evals/self-test/*",
-                   "adapters/*", "copilot/*", "opencode/**/*",
+                   "adapters/*", "copilot/*",
                    "AGENTS.md", "README.md", "STYLE.md"]
 
 

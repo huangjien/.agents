@@ -19,7 +19,7 @@ critical bug), recommend handoff to the implementer for the fix.
 
 <canonical_sources>
 For the full role definition, read:
-`~/.agents/opencode/subagent/reviewer.md`
+`~/.agents/copilot/agents/reviewer.agent.md`
 
 Routing table: `~/.agents/AGENTS.md` Part 3.
 Universal engineering standards you're reviewing against:

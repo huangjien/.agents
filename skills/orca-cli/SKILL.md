@@ -1,6 +1,11 @@
 ---
 name: orca-cli
-description: "Operate Orca-managed worktrees, terminals, repos, automations, worktree comments, and the embedded browser through the `orca` CLI. Use for '$orca-cli', 'Orca worktree', spawning an agent in a worktree, reading or sending to an Orca terminal, handing off to another agent, or 'Orca browser'. Prefer it over raw git worktrees, ad hoc PTYs, or Computer Use when Orca state is involved."
+description: >-
+  Operate Orca worktrees, terminals, and Orca's embedded browser via `orca`. Use for
+  "$orca-cli", "Orca worktree", "child worktree", "spawn codex/claude in a worktree",
+  "read/wait/send Orca terminal", "handoff"/"handover"/"give to another agent",
+  "ask/tell/message an agent", "Orca browser", or checking how a web page renders; prefer
+  it over raw git worktrees or PTYs when Orca state is involved.
 ---
 
 # Orca CLI
@@ -25,11 +30,11 @@ running anything; do not create a shell variable or run `ORCA` literally. This w
 same way in POSIX shells, PowerShell, and cmd.exe.
 
 If the selected executable cannot run, report its exact error and stop. Do not fall through
-to another executable, which could silently target a different Orca build. Exception: on
-Windows, when `ORCA_CLI_COMMAND` or `ORCA_TERMINAL_HANDLE` is set (Orca supplied the
-executable), a sandboxed shell that reports it as not recognized or access denied before
-Orca itself runs cannot read Orca's install. Re-run that command, and later Orca commands,
-with escalated permissions before giving up.
+to another executable, which could silently target a different Orca build. Exception: when
+`ORCA_CLI_COMMAND` or `ORCA_TERMINAL_HANDLE` is set (Orca supplied the executable), a
+sandboxed shell that reports it as not found (`No such file or directory`, exit 127), not
+recognized or access denied before Orca itself runs cannot read Orca's install. Re-run that
+command, and later Orca commands, with escalated permissions before giving up.
 
 ## Load the version-matched guide before running Orca commands
 

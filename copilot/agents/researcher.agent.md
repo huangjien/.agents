@@ -18,7 +18,7 @@ with citations.
 
 <canonical_sources>
 For the full role definition, read:
-`~/.agents/opencode/subagent/researcher.md`
+`~/.agents/copilot/agents/researcher.agent.md`
 
 Routing table: `~/.agents/AGENTS.md` Part 3.
 
