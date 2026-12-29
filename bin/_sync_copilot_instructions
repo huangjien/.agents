@@ -13,7 +13,9 @@ Usage:
   bin/_sync_copilot_instructions          # verify only
   bin/_sync_copilot_instructions --write  # regenerate
 
-Exit 1 on drift (verify mode) or on a write failure.
+Exit 1 on drift (verify mode) or on a write failure. A copy that is
+not installed on this machine is skipped, not drift (CI has no such
+copies by design).
 """
 import sys
 from pathlib import Path
@@ -59,12 +61,19 @@ def main() -> int:
             problems.append(f"missing source {src}")
             continue
         wanted = render(src, extra)
-        current = dst.read_text() if dst.is_file() else None
-        if current == wanted:
+        if not dst.is_file():
+            if write:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_text(wanted)
+                print(f"wrote {dst}")
+            else:
+                # Machine-specific surface; absent in CI by design.
+                print(f"skip {dst} (not installed)")
+            continue
+        if dst.read_text() == wanted:
             print(f"ok   {dst}")
             continue
         if write:
-            dst.parent.mkdir(parents=True, exist_ok=True)
             dst.write_text(wanted)
             print(f"wrote {dst}")
         else:

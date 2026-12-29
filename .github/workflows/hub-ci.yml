@@ -2,7 +2,7 @@
 #
 # The hub normally lives at ~/.agents on the laptop; here the checkout is
 # symlinked to ~/.agents so the bin/ scripts (which hardcode HOME/.agents)
-# run unmodified. Machine-specific surfaces (pi settings, OpenCode config)
+# run unmodified. Machine-specific surfaces (pi settings)
 # are absent in CI by design: the model-separation job covers them with
 # committed fixtures instead.
 name: hub-ci
@@ -141,8 +141,8 @@ jobs:
 
   # 6. install.sh end-to-end into a fresh fake HOME, then the hub's own
   #    integration health check against that HOME. Proves: bootstrap copy,
-  #    OpenCode role links into agents/ (not subagent/), Copilot dialect
-  #    links, ~/AGENTS.md discovery symlink, dispatch skills on disk.
+  #    no OpenCode remnants, Copilot dialect links, ~/AGENTS.md discovery
+  #    symlink, dispatch skills on disk.
   install-fresh-home:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -163,10 +163,7 @@ jobs:
         run: |
           set -euo pipefail
           test -L "$TESTHOME/AGENTS.md"
-          test -L "$TESTHOME/.config/opencode/agent/major.md"
-          test -L "$TESTHOME/.config/opencode/agents/reviewer.md"
-          test -L "$TESTHOME/.config/opencode/agents/researcher.md"
-          test ! -e "$TESTHOME/.config/opencode/subagent"
+          test ! -e "$TESTHOME/.config/opencode"
           test -L "$TESTHOME/.copilot/agents/reviewer.agent.md"
           test -L "$TESTHOME/.copilot/agents/researcher.agent.md"
           test -f "$TESTHOME/.agents/skills/code-review/SKILL.md"

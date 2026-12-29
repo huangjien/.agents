@@ -1,12 +1,12 @@
 ---
 name: orchestration
 description: >-
-  Run work in separate Orca worker agents and collect results. Use for
-  /orchestration, Orca workers or supervision (monitor, task DAGs, ask/reply,
-  decision gates), splitting or fanning out changes across agents or worktrees,
-  work needing a different agent ("have Codex review this") or its own Orca
-  workspace, or a dispatched worker prompt (Task and Dispatch IDs).
-  Handoff-only asks go to `orca-cli`.
+  Run work in Orca worker agents and get results back. Use when the user invokes
+  /orchestration, asks for Orca workers or supervision (monitor, task DAGs,
+  ask/reply, decision gates), or asks to split, parallelize, or fan out work
+  across agents, worktrees, or branches, or when the work needs a different
+  agent (Codex). Also use when you are a dispatched worker (a prompt with Task
+  and Dispatch IDs).
 ---
 
 # Orca Orchestration
@@ -14,6 +14,15 @@ description: >-
 This discovery stub loads the version-matched guide from the Orca executable used for this session.
 
 Never substitute a non-Orca subagent tool when the user asked for Orca orchestration.
+
+Scope: "Have Codex (or Claude) review this and report back" means an Orca worker
+of that agent, possibly in its own Orca workspace. A dispatched-worker prompt
+carries Task and Dispatch IDs (ask, worker_done). Unless the user asks for Orca
+workers or a named agent, searches, reads, and research in your workspace stay
+with your own subagents, even in parallel. To hand work off with nothing
+expected back ("hand off", "handover", "give this to another agent",
+"another worktree"), or for terminal control, shell commands, worktree
+management, and reading or waiting on terminals, use `orca-cli`.
 
 ## Resolve the CLI for this session
 
