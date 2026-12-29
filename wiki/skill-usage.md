@@ -143,3 +143,4 @@ rows and overlapping scope become cull or merge candidates.
 | 2026-12-28 | sound-design, video | omp | 影子项目：BGM 确认＋音效三档方案（cue sheet 交付），用户选 A 维持 whoosh-only；backlog record 裸语法实测（不收 --note/--by，只收 --kind/--defect/--status） |
 | 2026-12-28 | system-design | omp | ai-video-factory: 配额受限下的起草/评估/恢复优先级设计（draft lane 与 make lane 拆分、eval 块、恢复队列） |
 2026-12-28 | laptop-admin | omp | principles added to AGENTS.md Part 1
+| 2026-12-29 | video | omp | 完播带外首证（红线-11pp/山月记-12.5pp）→ draft-article.md 三条硬规则（尾部议论≤1场40字/引文不进旁白/中段递进/字数下三分之一）+ SKILL.md 规则 + 12-29 report |

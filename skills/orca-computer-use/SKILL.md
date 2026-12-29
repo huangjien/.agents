@@ -2,10 +2,10 @@
 name: orca-computer-use
 description: >-
   Drives the GUI of a local app window in the background through `orca computer`:
-  accessibility tree, clicks, typing, menus, dialogs, and screenshots in native
-  apps and external browser windows or webviews. Use only when a programmatic
-  path (shell, filesystem, git, HTTP, CLIs) cannot complete the task. Do not use
-  for Orca's embedded browser (`orca-cli`).
+  accessibility tree, clicks, typing, menus, dialogs, and screenshots in native apps
+  and external browser windows (Chrome, Edge, Safari) or webviews. Use only when a
+  programmatic path (shell, filesystem, git, HTTP, existing CLIs) cannot complete the
+  task. Do not use for Orca's embedded browser (`orca-cli`).
 ---
 
 # Orca Computer Use

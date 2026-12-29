@@ -2,11 +2,10 @@
 name: orchestration
 description: >-
   Run work in Orca worker agents and get results back. Use when the user invokes
-  /orchestration, asks for Orca workers or supervision (monitor, task DAGs,
-  ask/reply, decision gates), or asks to split, parallelize, or fan out work
-  across agents, worktrees, or branches, or when the work needs a different
-  agent (Codex). Also use when you are a dispatched worker (a prompt with Task
-  and Dispatch IDs).
+  /orchestration, asks for Orca workers or supervision (monitor, task DAGs, ask/reply,
+  decision gates), or asks to split, parallelize, or fan out work across agents,
+  worktrees, or branches, or needs a different agent (Codex) or its own Orca workspace.
+  Also use when you are a dispatched worker (Task and Dispatch IDs).
 ---
 
 # Orca Orchestration

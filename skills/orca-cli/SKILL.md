@@ -1,12 +1,11 @@
 ---
 name: orca-cli
 description: >-
-  Operate Orca worktrees, terminals, repos, automations, and Orca's embedded
-  browser via the `orca` CLI. Use when the user says "$orca-cli", "Orca worktree",
-  "child worktree", "spawn codex/claude in a worktree", "read/wait/send Orca
-  terminal", "handoff"/"handover"/"give this to another agent",
-  "ask/tell/message another agent", or "Orca browser", or to render, test, or
-  screenshot a page in Orca.
+  Operate Orca worktrees, child worktrees, terminals, repos, automations, and Orca's
+  browser via the `orca` CLI. Use when the user says "$orca-cli", "spawn codex/claude in
+  a worktree", "read/wait/send Orca terminal", "handoff"/"handover"/"give this to another
+  agent", "ask/tell/message another agent" (including a paired Orca server), or "Orca
+  browser", or to render, test, or screenshot a page.
 ---
 
 # Orca CLI
