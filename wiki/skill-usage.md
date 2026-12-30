@@ -144,3 +144,4 @@ rows and overlapping scope become cull or merge candidates.
 | 2026-12-28 | system-design | omp | ai-video-factory: 配额受限下的起草/评估/恢复优先级设计（draft lane 与 make lane 拆分、eval 块、恢复队列） |
 2026-12-28 | laptop-admin | omp | principles added to AGENTS.md Part 1
 | 2026-12-29 | video | omp | 完播带外首证（红线-11pp/山月记-12.5pp）→ draft-article.md 三条硬规则（尾部议论≤1场40字/引文不进旁白/中段递进/字数下三分之一）+ SKILL.md 规则 + 12-29 report |
+| 2026-12-30 | brainstorming | omp | fabula v0.2 Script Critic 阶段：阻塞门禁+异族模型强制+digest 陈旧性检查，设计获批后实现 |
